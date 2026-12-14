@@ -1,0 +1,53 @@
+{
+  "lean": "v4.37.0-rc2",
+  "mathlib": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+  "local_comparator": "lake comparator --paranoid --json",
+  "palomar_submission_scripts": "https://github.com/PalomarRegistry/PalomarSubmission/tree/e54accd4d2753bddebc7a485cad6f6ca73ec6df5/scripts",
+  "local_only": [
+    "load_formalization_metadata",
+    "load_comparator_config",
+    "manifest_packages",
+    "inspect_lean_sources"
+  ],
+  "method": "Fresh project build with cached pinned dependencies. Bubblewrap additionally masks /run with tmpfs before /run/user. No Palomar server or page-rendering claim.",
+  "source_checks": {
+    "schema_version": 1,
+    "module_required": true,
+    "maximum_lines": 10000,
+    "files_checked": 19
+  },
+  "packages_parsed": 9,
+  "statements": 46,
+  "public_declarations_audited": 212,
+  "counts": {
+    "theorem": 152,
+    "abbrev": 1,
+    "def": 59
+  },
+  "sha256": {
+    "Challenge.lean": "b14a99c20eb7686cf993fdc2e4ee9ce81241971a5ff8bd373312fee31ac432f3",
+    "LocalPrediction/BasisData.lean": "16973f073e31b08f130cc5aa350623fa278ff0ef6cf1d29742ddc5658a523b0d",
+    "LocalPrediction/Conditional.lean": "0eff6a97067f15a011e07d871782eace49263ab0db08bfe7b994853a5f490a3b",
+    "LocalPrediction/Consequences.lean": "6d95488a43f278368aaf591776d1d9f0d1c3b71b6a09037ff0f233ca14c55160",
+    "LocalPrediction/Corners.lean": "a590dee753119fc2ab988a3f46fc50f83e5ed11b978f6330efb315ef79baf70a",
+    "LocalPrediction/Cube.lean": "bf140f0c34f18f0c09d22c744ef5db332f6f17ce50de4e2eb8b4162aa0eaebcf",
+    "LocalPrediction/Descendants.lean": "a84adc4779c09c0e44f6278b58b5ada2b49c5da737a3e900909270eb97a2a894",
+    "LocalPrediction/Growth.lean": "c6e0b68fd6c620968ad6face7393d5317ffe55977d43d4725861204205ec1f78",
+    "LocalPrediction/Harmonic.lean": "5c6a532fe41d538b171fc660c7d331e3ef46622c836e0bb364ad843b14dc1a1d",
+    "LocalPrediction/Isotropy.lean": "3ed8f498317c931e3512404bbf5a314fee99fbd40fcd1360fbd1288282b79455",
+    "LocalPrediction/LocalProduct.lean": "0923490a204cca52c131334d34c1c69d0fe03dbba198c625349a508dce5cdd26",
+    "LocalPrediction/Pair.lean": "6a6ce4d6308ace9458c10c917e6ce27b948ea3318e38420d26f628ef02985ac1",
+    "LocalPrediction/Rectangle.lean": "aa8af69e7e2cb7b596b2bc4b0d5d7574b28e3dc9d66160b1bb9dd8267d356fc6",
+    "LocalPrediction/Runs.lean": "ef6459a8a63ad60b82b4e44ed593814eba4e786e30be8a69939abc03a7e3e552",
+    "LocalPrediction/Seed.lean": "3cc33b0c0a75fb58f53e62c256759f77c3612b175c37c0d71aa72499217a121e",
+    "LocalPrediction/Spectrum.lean": "bcdade156daf487afbb29c36edb639acc319d271637c153d2b7df2b8b30c1213",
+    "LocalPrediction/Thresholds.lean": "81c31ed4fdeeaf31dcf1ad00108ded43d8237081b34265b2ce0d339eda550ecc",
+    "LocalPrediction.lean": "ee3fe26a5931099aaacfa85f84c0bf702e8dfc0e5b6d8e4db5f797813d49f5ec",
+    "Solution.lean": "4cb2c91d63c945b9a41e190ea5131716f3ce86caae9aa02b3fe61387799579e2",
+    "comparator.json": "e41566aac11fac1f6df443db4d6d2578b1a132ed43103ed615811393dfcff431",
+    "formalization.yaml": "c2852af4e9afcc3a6bb5ec71e66adfc380517a6c7b06eeb66f4533e11fa767f6",
+    "lake-manifest.json": "2f82fcd965427e01b89df4f95717f23a97f1ae797830a1703148f1b68896799b",
+    "lakefile.toml": "d372e6e794bc78d575ba04744396750e57f8197659c0ace6ea964afbe6ba5f25",
+    "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24"
+  }
+}

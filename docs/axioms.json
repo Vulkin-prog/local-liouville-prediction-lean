@@ -1,0 +1,1893 @@
+{
+  "LocalPrediction.Results.ann_degree": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.ann_dvd": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.axes_seed": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.balance": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.balanced_pair": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.call_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.child_cost": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.coexist": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.conditional_test": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.descendants": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.energy_mean": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.exact_test": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.finite_past": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.five_sixths": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.graph": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.grow": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.initial_words": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.liouville_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.local_quartic": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.match_errors": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.mean_risk": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.neighbour_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.parity_loss": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.penalty_large": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.penalty_mean": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.period_rank": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.periodic_range": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.periodic_recovery": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.periodic_tail": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.prediction_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.prescribed_site": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.prescribed_word": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.product_loss": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.quartic_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.rectangle": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.seed_card": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.signed_shift": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.small_error": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.square_test": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.squares_seed": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.support_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.support_pair": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.test_fires": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.test_floor": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.test_mean": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Results.test_nonneg": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "Solution.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.Word": {
+    "axioms": [],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "abbrev"
+  },
+  "LocalPrediction.actual_double": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Descendants.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.actual_signs": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Descendants.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.adjacent": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.aligned": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.allAxes": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.ann_degree": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Spectrum.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.ann_dvd": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Spectrum.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.ann_monic": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Spectrum.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.ann_ne_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Spectrum.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.annihilates": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Spectrum.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.annihilator": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.axes_seed": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Seed.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.back": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.balance": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Conditional.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.balanced_pair": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Pair.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.base_pos": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Runs.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.before_rectangle": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Rectangle.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.blind": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.bonus": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.boundary": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.bounded_miss": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Descendants.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.budget": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.call": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.call_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Pair.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.calls": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.cell": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.charge": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.child_cost": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Harmonic.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.child_step": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Descendants.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.coexist": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Growth.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.colour_class": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Corners.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.column": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.column_length": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Isotropy.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.conditional_abs": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Conditional.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.conditional_test": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Conditional.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.corners": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.cost_pos": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Runs.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.cost_small": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Seed.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.count_matches": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Runs.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.cutCost": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.cut_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/LocalProduct.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.defect": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.delete_edge": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Cube.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.descendants": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Descendants.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.direction_charge": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Cube.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.dirs": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.energy": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.energy_eq": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Isotropy.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.energy_ge": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Isotropy.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.energy_mean": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Isotropy.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.enlarge_period": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Corners.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.errors": {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.exactPoints": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.exact_test": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Conditional.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.fair": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.finite_past": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Corners.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.five_sixths": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/LocalProduct.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.folded_calls": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Pair.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.four_signs": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Descendants.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.graph": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Cube.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.grouped_score": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/LocalProduct.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.grow": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Growth.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.harm": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.heavy": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.heavy_marginal": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Growth.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.heavy_mono": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Growth.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.in_dirs": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Growth.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.in_project": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Seed.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.initial_words": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Seed.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.iso": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.keep": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.keep_keep": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Cube.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.keep_turn": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Cube.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.lift_edge": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Cube.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.light_neighbours": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Growth.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.liouville": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.liouville_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Descendants.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.localSum": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.local_quartic": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/LocalProduct.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.loss": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.marginal": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.match_errors": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Consequences.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.matching": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.mean_risk": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Pair.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.mem_heavy": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Seed.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.memory": {
+    "axioms": [],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.miss": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.miss_identity": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Descendants.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.moment_C": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Spectrum.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.moment_X": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Spectrum.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.moments": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.neighbour_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Runs.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.next_neighbour": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Growth.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.odd_step": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Harmonic.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.orient": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.other_score": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/LocalProduct.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.out_project": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Seed.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.own_score": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/LocalProduct.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.pair": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.pair_seed": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Seed.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.parity_loss": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Seed.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.penalty": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.penalty_large": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Thresholds.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.penalty_mean": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Thresholds.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.period_rank": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Spectrum.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.periodic_range": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Spectrum.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.periodic_recovery": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Spectrum.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.periodic_tail": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Corners.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.periods": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.policy": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.policy_signs": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/LocalProduct.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.prediction_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Isotropy.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.predictorTest": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.prescribed_site": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Thresholds.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.prescribed_word": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Thresholds.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.product_loss": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Descendants.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.project": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.project_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Seed.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.projected": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Cube.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.projected_edge": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Seed.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.projected_turn": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Seed.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.propagate": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Corners.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.quartic": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.quartic_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Descendants.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.rectangle": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Rectangle.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.repeat_context": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Corners.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.repeats": {
+    "axioms": [],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.rich": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.risk": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.runCost": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.runTest": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.score": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.seed_card": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Seed.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.sign": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.signed_distance": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Descendants.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.signed_shift": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Corners.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.signs": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.singleChange": {
+    "axioms": [],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.slope": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.small_error": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Pair.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.split_classes": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Harmonic.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.square_test": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Isotropy.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.squares": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.squares_seed": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Seed.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.support_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Cube.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.support_pair": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Consequences.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.supported": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Cube.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.symmetric_call": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Pair.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.synthesis": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.test_fires": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Runs.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.test_floor": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Runs.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.test_mean": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Runs.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.test_nonneg": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Runs.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.tests": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.too_many_ties": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Rectangle.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.turn": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.turn_ne": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Cube.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.turn_turn": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Cube.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.unique_edge": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Cube.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.unit_sq": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Descendants.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.unpredictable": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.upper_part": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Harmonic.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.vertex_charge": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/Cube.lean",
+    "kind": "theorem"
+  },
+  "LocalPrediction.volume": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  },
+  "LocalPrediction.wordTest": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "file": "LocalPrediction/BasisData.lean",
+    "kind": "def"
+  }
+}
