@@ -1,0 +1,233 @@
+[
+  {
+    "env": "theorem",
+    "source": "article/introduction.tex",
+    "start": 86,
+    "end": 95,
+    "labels": [
+      "predth",
+      "predlim"
+    ],
+    "caption": "A prescribed site",
+    "refs": [
+      "forms",
+      "border"
+    ],
+    "pdf": "Local_prediction_and_coexistence_of_Liouville_sign_patterns.pdf",
+    "page": 2,
+    "number": "Theorem 1.1",
+    "sha256": "011da8b5fcd207139fda27e9fe945228c434257a8bb3a2a4e698266c60776b66"
+  },
+  {
+    "env": "theorem",
+    "source": "article/introduction.tex",
+    "start": 105,
+    "end": 116,
+    "labels": [
+      "wordth",
+      "masslim"
+    ],
+    "caption": "A prescribed word",
+    "refs": [],
+    "pdf": "Local_prediction_and_coexistence_of_Liouville_sign_patterns.pdf",
+    "page": 2,
+    "number": "Theorem 1.2",
+    "sha256": "8c32428c94fb6c145305d610bc6a9b0d32b667b664498deeba0bd768754e66dd"
+  },
+  {
+    "env": "theorem",
+    "source": "article/introduction.tex",
+    "start": 123,
+    "end": 132,
+    "labels": [
+      "twoth",
+      "pairbounds"
+    ],
+    "caption": "Two sites",
+    "refs": [
+      "masslim"
+    ],
+    "pdf": "Local_prediction_and_coexistence_of_Liouville_sign_patterns.pdf",
+    "page": 3,
+    "number": "Theorem 1.3",
+    "sha256": "60e18fa57db3a8cc82600fa24ad09039f52f4351b76e6cdc295c39d1d993e7cc"
+  },
+  {
+    "env": "prop",
+    "source": "article/transfer.tex",
+    "start": 21,
+    "end": 34,
+    "labels": [
+      "transferprop",
+      "ortho",
+      "transferineq"
+    ],
+    "caption": "Convex comparison",
+    "refs": [],
+    "pdf": "Local_prediction_and_coexistence_of_Liouville_sign_patterns.pdf",
+    "page": 5,
+    "number": "Proposition 2.1",
+    "sha256": "aed4e7e328b31eaa3e9143952ae4fcd221749cb626720c8515f3881de9effa7b"
+  },
+  {
+    "env": "cor",
+    "source": "article/transfer.tex",
+    "start": 239,
+    "end": 242,
+    "labels": [
+      "balance"
+    ],
+    "caption": "",
+    "refs": [],
+    "pdf": "Local_prediction_and_coexistence_of_Liouville_sign_patterns.pdf",
+    "page": 7,
+    "number": "Corollary 2.2",
+    "sha256": "aa9d3ba0a086dd849aebb3cce808d7274f50450b169faa18730e88ca4089c82a"
+  },
+  {
+    "env": "lemma",
+    "source": "article/neighbours.tex",
+    "start": 26,
+    "end": 34,
+    "labels": [
+      "rect",
+      "rectangle"
+    ],
+    "caption": "",
+    "refs": [],
+    "pdf": "Local_prediction_and_coexistence_of_Liouville_sign_patterns.pdf",
+    "page": 8,
+    "number": "Lemma 3.1",
+    "sha256": "e9f2966cb33f050a980fab43452c4dca24f1a22f387eee2a41405c97b2cb9aca"
+  },
+  {
+    "env": "prop",
+    "source": "article/neighbours.tex",
+    "start": 71,
+    "end": 80,
+    "labels": [
+      "nearmass",
+      "neighineq"
+    ],
+    "caption": "Neighbour mass",
+    "refs": [],
+    "pdf": "Local_prediction_and_coexistence_of_Liouville_sign_patterns.pdf",
+    "page": 8,
+    "number": "Proposition 3.2",
+    "sha256": "cb0c4d2d43aca5123b9882e4b451ef29c12e088434e4cf4c0d6c57388c6637cf"
+  },
+  {
+    "env": "lemma",
+    "source": "article/neighbours.tex",
+    "start": 117,
+    "end": 121,
+    "labels": [
+      "graph"
+    ],
+    "caption": "",
+    "refs": [],
+    "pdf": "Local_prediction_and_coexistence_of_Liouville_sign_patterns.pdf",
+    "page": 9,
+    "number": "Lemma 3.3",
+    "sha256": "43f844ab725682ba9bf752975da59d3fe852ff1637010a05daf51ac7aa9003be"
+  },
+  {
+    "env": "lemma",
+    "source": "article/prediction.tex",
+    "start": 46,
+    "end": 51,
+    "labels": [
+      "exact",
+      "exactineq"
+    ],
+    "caption": "",
+    "refs": [],
+    "pdf": "Local_prediction_and_coexistence_of_Liouville_sign_patterns.pdf",
+    "page": 11,
+    "number": "Lemma 4.1",
+    "sha256": "4c8acdd15bb5cbfda4f99a22759947cfd38e125d58281149a0a7e6e20c21015d"
+  },
+  {
+    "env": "lemma",
+    "source": "article/prediction.tex",
+    "start": 69,
+    "end": 72,
+    "labels": [
+      "finitepast"
+    ],
+    "caption": "",
+    "refs": [],
+    "pdf": "Local_prediction_and_coexistence_of_Liouville_sign_patterns.pdf",
+    "page": 11,
+    "number": "Lemma 4.2",
+    "sha256": "2b3c120070493383dcc3a71a3b084d85fc47eaeeb824377344ec2c537430d95d"
+  },
+  {
+    "env": "cor",
+    "source": "article/consequences.tex",
+    "start": 6,
+    "end": 12,
+    "labels": [
+      "prefix"
+    ],
+    "caption": "",
+    "refs": [
+      "forms"
+    ],
+    "pdf": "Local_prediction_and_coexistence_of_Liouville_sign_patterns.pdf",
+    "page": 12,
+    "number": "Corollary 5.1",
+    "sha256": "d995b090ce6d784dbd57eefeea8de795525d292070a55dcd0e416365a370bf9e"
+  },
+  {
+    "env": "cor",
+    "source": "article/consequences.tex",
+    "start": 35,
+    "end": 38,
+    "labels": [
+      "support"
+    ],
+    "caption": "",
+    "refs": [],
+    "pdf": "Local_prediction_and_coexistence_of_Liouville_sign_patterns.pdf",
+    "page": 13,
+    "number": "Corollary 5.2",
+    "sha256": "2496c279e925e98bf8a0bb755ad3781faf99e3b307a3990a86a0c1df3f0c0e97"
+  },
+  {
+    "env": "prop",
+    "source": "article/product.tex",
+    "start": 8,
+    "end": 15,
+    "labels": [
+      "sixth",
+      "localquart"
+    ],
+    "caption": "",
+    "refs": [
+      "four"
+    ],
+    "pdf": "Local_prediction_and_coexistence_of_Liouville_sign_patterns.pdf",
+    "page": 14,
+    "number": "Proposition 6.1",
+    "sha256": "96e751a7a1b7e09eb191ec57311b7e54933dc48ce970e412b460e8240fdd590c"
+  },
+  {
+    "env": "lemma",
+    "source": "article/product.tex",
+    "start": 26,
+    "end": 33,
+    "labels": [
+      "pairlemma",
+      "pairineq"
+    ],
+    "caption": "",
+    "refs": [
+      "forms"
+    ],
+    "pdf": "Local_prediction_and_coexistence_of_Liouville_sign_patterns.pdf",
+    "page": 14,
+    "number": "Lemma 6.2",
+    "sha256": "00a88533251be5e0fa67639dc0fc6a38ae678609b768e2c36ddbc54d423ad6e2"
+  }
+]

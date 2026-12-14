@@ -1,0 +1,25 @@
+{
+  "id": 25165500,
+  "title": "Local prediction and coexistence of Liouville sign patterns",
+  "author": "Pouly, Brice",
+  "doi": "10.5281/zenodo.25165500",
+  "conceptdoi": "10.5281/zenodo.25165498",
+  "publication_date": "2026-12-13",
+  "license": "cc-by-4.0",
+  "files": [
+    {
+      "filename": "Local_prediction_and_coexistence_of_Liouville_sign_patterns_sources.zip",
+      "url": "https://zenodo.org/api/records/25165500/files/Local_prediction_and_coexistence_of_Liouville_sign_patterns_sources.zip/content",
+      "size": 79705,
+      "checksum": "md5:e3ad392744c25bddaefbc2a5ac029cd3",
+      "sha256": "8332f20b99f43c610883d88d7d617aadb63127cddbaa58463cd5e136b1c7987c"
+    },
+    {
+      "filename": "Local_prediction_and_coexistence_of_Liouville_sign_patterns.pdf",
+      "url": "https://zenodo.org/api/records/25165500/files/Local_prediction_and_coexistence_of_Liouville_sign_patterns.pdf/content",
+      "size": 430733,
+      "checksum": "md5:2a63001f021bad9601708b8e99e1f0cb",
+      "sha256": "9fa0317899fe3b1cc3633c515b126d83a17a044f571693889169726bfb62dcd6"
+    }
+  ]
+}
