@@ -2,6 +2,8 @@
 
 This is a **partial Lean 4.37.0-rc2 formalization** of [Brice Pouly’s article](https://doi.org/10.5281/zenodo.25165500) for a single prospective Palomar record. No submission has been made. [Coverage and open steps](docs/findings.md) discusses every numbered result with reference to the [source concordance](docs/concordance.md).
 
+[Local prediction and optimal fixed-gap matching](docs/fair-blocks.pdf) · [LaTeX source](docs/fair-blocks.tex)
+
 * [Local laws](LocalPrediction/AllWords.lean) now concentrate at independent fair signs even for labels chosen after observing the sample. The error of every blind predictor approaches one half in probability, simultaneously for all sites and tables. The [mean strictly matched fraction](LocalPrediction/Matched.lean) tends to one.
 * [One fixed gap](LocalPrediction/FixedGap.lean) works for every site. Oriented disjoint pairs have exact density $2^{-k-1}$. Allowing both orientations gives maximum density **$1/(2^k+1)$** at this gap. [The additional proof](scripts/affine/LocalAffine.lean.in) establishes optimality on every prefix and discharges the arithmetic hypotheses. See [reproduction](scripts/affine/README.md) and [the local report](docs/affine.json).
 * [The rectangle](LocalPrediction/Rectangle.lean) and [the graph lemma](LocalPrediction/Cube.lean) are proved. The latter uses a local charge count.

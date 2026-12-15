@@ -1,0 +1,350 @@
+\documentclass[12pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\setlength{\emergencystretch}{2em}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor}
+\definecolor{sea}{HTML}{006D70}
+\definecolor{ink}{HTML}{193455}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,pdfauthor={Research note for Brice Pouly, drafted by OpenAI Codex},pdftitle={Local prediction and optimal fixed-gap matching}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Local prediction}\fancyhead[R]{\small\color{sea}Fixed-gap matching}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\setP}{\mathcal P}
+\newcommand{\lam}{\lambda}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ab}[1]{\left|#1\right|}
+\newcommand{\repo}{https://github.com/Vulkin-prog/local-liouville-prediction-lean}
+\newcommand{\file}[1]{\href{\repo/blob/030109dc03508deae7e13d3dc7b59875edeccf22/LocalPrediction/#1.lean}{\texttt{#1}}}
+\newcommand{\lean}[1]{{\color{sea}\small\textsf{Lean.}}\enspace #1}
+\setlength{\parskip}{.4em}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ep}{\varepsilon}
+
+
+\newcommand{\app}{\href{\repo/blob/030109dc03508deae7e13d3dc7b59875edeccf22/scripts/affine/LocalAffine.lean.in}{\texttt{LocalAffine}}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\prb}{\mathsf P}
+\newcommand{\doc}{\href{https://doi.org/10.5281/zenodo.25165500}{Pouly, \emph{Local prediction and coexistence of Liouville sign patterns}}}
+\begin{document}
+\begin{center}
+ {\Large\bfseries\color{ink} Local prediction and optimal fixed-gap matching\par}
+ \medskip
+ {\small Research note for Brice Pouly \quad$\cdot$\quad Drafted by OpenAI Codex (GPT-6)}
+\end{center}
+\noindent
+Four signs are recorded at each positive integer $n$. How often can we
+pair two integers so that only the first sign changes? For the list
+\[
+ \lambda(n),\quad \lambda(n+1),\quad
+ \lambda(3n+1),\quad \lambda(3n+2)
+\]
+one may insist that the integers differ by exactly two. Among the first
+$X$ integers the maximum number of disjoint pairs is then
+$X/17+o(X)$. Requiring the first sign to change from minus to plus
+gives $X/32+o(X)$. The same gap works whichever sign is chosen.
+
+This note proves the general formula and a local result for blocks
+whose endpoints may depend on the signs. Both use ordinary affine
+frequencies, a stronger arithmetic input than the original arguments
+in \doc. Section~\ref{sec:check} records the external proofs and the
+boundary of the Lean verification.
+
+\section{The two questions}
+
+Let $\lambda$ denote the Liouville function. Fix $k\ge1$ and read
+\[
+ A(n)=\big(\lambda(a_i n+b_i)\big)_{1\le i\le k}
+       \in\W=\{-1,1\}^k ,
+ \qquad a_i\in\NN_{>0},\quad b_i\in\ZZ.
+\]
+The ratios $r_i=b_i/a_i$ are distinct. For nonpositive arguments the
+signs are arbitrary. Write $p=2^{-k}$ and let $\tau_i$ reverse bit $i$.
+
+A positive integer $D$ is \emph{admissible} if no difference $r_i-r_j$
+with $i\ne j$ is an integer multiple of $D$. In particular every integer
+larger than the diameter of the ratios is admissible. In the example
+the ratios are $0,1,1/3,2/3$. A gap of one would repeat a coordinate.
+
+\begin{theorem}\label{th:gap}
+For each admissible $D$ and each $i$, the maximum number of disjoint
+pairs $(n,n+D)$ in $[1,X]$ with $A(n+D)=\tau_i A(n)$ is
+\[
+ \frac{X}{2^k+1}+o(X).
+\]
+With the added constraint $A_i(n)=-1$ the count is $pX/2+o(X)$.
+\end{theorem}
+\newpage
+
+\section{Blocks chosen after seeing the signs}
+
+Write $I=[u,v)\cap\ZZ$, with $1\le u<v$, and let
+\[
+ H=\sum_{n\in I}1/n,\qquad L(f)=\sum_{n\in I}f(n)/n.
+\]
+Consider a sequence of windows with $H\to\infty$. On each window
+choose a label function $b$ on the integers. It may inspect the entire
+input. The only restriction is
+\begin{equation}\label{eq:cut}
+ R=L(\ind_{\{b(n)\ne b(n+1)\}})=o(H).
+\end{equation}
+The value just after the window is arbitrary. Each used label $j$ has
+mass $H_j=L(\ind_{\{b=j\}})$ and empirical law
+\[
+ \rho_j(w)=H_j^{-1}L(\ind_{\{b=j,\ A=w\}}).
+\]
+If labels name consecutive blocks, the boundary condition in the article
+implies \eqref{eq:cut}. A label may also occur on separated intervals.
+For instance, two classes can group the blocks according to the majority
+of one observed column.
+
+\begin{theorem}\label{th:local}
+For the fair law $P(w)=p$ one has
+\[
+ \frac{1}{H}\sum_j H_j\|\rho_j-P\|_1\longrightarrow0.
+\]
+Thus the random law obtained by choosing label $j$ with probability
+$H_j/H$ converges weakly to the point mass at $P$. For any fixed
+$\varepsilon>0$, the total sampling probability of labels on which
+either of the following occurs tends to zero.
+\begin{itemize}
+\item Some word has mass differing from $p$ by at least $\varepsilon$.
+\item Some predictor of a hidden site from the other sites has error
+      differing from $1/2$ by at least $\varepsilon$.
+\end{itemize}
+\end{theorem}
+
+There is no uniform threshold in the coefficients or the rule for cuts.
+The alphabet and forms are fixed first. The choice of which site to
+hide and which table to use can depend on the label.
+
+\lean{\file{Drift} defines the condition on labels. \file{Collapse}
+contains the mean, test-function and simultaneous assertions.
+The weights include all the integers of the original window.}
+\newpage
+
+\section{Separated rows and a signed average}
+
+The arithmetic input says that every word on a fixed finite family of
+positive-slope integral affine forms with distinct roots has its fair
+frequency on ordinary prefixes. It also has this frequency on our
+harmonic windows. For the latter claim, centre the indicator and call
+its prefix sum $F(m)$. Given $\eta>0$, one has $|F(m)|\le \eta m+C_\eta$.
+Summation by parts applied to either sign after subtracting $\eta$
+gives an absolute harmonic sum at most $\eta H+2(C_\eta+\eta)$.
+
+Fix an admissible $D$. For distinct pairs $(i,t)$ with $t\ge0$, the
+forms $a_i(n+Dt)+b_i$ have distinct roots. Equality would imply
+$r_i-r_j=D(s-t)$, hence $i=j$ and then $s=t$. All finite collections
+of the translated rows therefore have the product law in the limit.
+
+To accommodate signed offsets in Lean, translate all arguments first
+by an integer $S$ for which $C_i=a_iS+b_i>0$ for every $i$. A
+convenient explicit spacing is any $D>\max_{i,j}a_iC_j$.
+Reducing a cross-product equality modulo $D$ then gives
+$a_iC_j=a_jC_i$ as an integer equality. This construction proves
+existence of a common gap. The argument by ratios above allows smaller
+gaps.
+
+\subsection*{What an adaptive cut can cost}
+For $|f|\le1$ and $s(n)\in\{-1,1\}$ constant on labels, one has
+\begin{equation}\label{eq:shift}
+ L(sf)\le L(s(n)f(n+t))+t(2/u+2R),\qquad t\ge0.
+\end{equation}
+Indeed, for $|g|\le1$ the inequality
+\[
+ \frac{g(n)-g(n+1)}{n}
+ \le\frac{1+g(n)}n-\frac{1+g(n+1)}{n+1}
+\]
+telescopes to an upper bound $2/u$. Use $g(n)=s(n)f(n)$, then
+replace $s(n+1)$ by $s(n)$ at cost at most $2R$. Iterate with the
+same $s$ and progressively translated $f$.
+
+\lean{\file{AffineBank} proves the common spacing and the treatment of
+signed offsets. \file{Drift} proves \eqref{eq:shift} for every shift.}
+\newpage
+
+\section{Why a chosen label cannot predict the row}
+
+Fix $w$ and put $f(n)=\ind_{\{A(n)=w\}}-p$. Choose $s(n)$ to be
+the sign of the weighted sum of $f$ on the label of $n$, taking either
+sign at ties. Then
+\begin{equation}\label{eq:policy}
+ L(sf)=\sum_j H_j|\rho_j(w)-p|.
+\end{equation}
+For a fixed $M$, put $t_i=S+iD$ for $0\le i<M$ and
+$Z(n)=\sum_{i<M}f(n+t_i)$. Distinct rows have limiting covariance
+zero. The diagonal costs at most $MH$, and each off-diagonal is at
+most $H/M$ once the window index is large enough. Thus
+$L(Z^2)\le2MH$. No conditional independence given the labels was used.
+
+Average \eqref{eq:shift} over these $M$ translations. Cauchy--Schwarz
+gives
+\[
+ \frac{L(sf)}H\le
+ \sqrt{\frac{2}{M}}+
+ \frac{\max_{i<M}t_i}{H}(2/u+2R).
+\]
+Take the limit in the windows first and then let $M$ grow.
+Equation~\eqref{eq:policy} and a finite sum over $w$ prove the first
+assertion of Theorem~\ref{th:local}. For a bounded test continuous at
+$P$, split according as $\|\rho_j-P\|_1$ exceeds a fixed tolerance.
+Markov's inequality handles the large deviations. Continuity handles
+the rest.
+
+At fixed site $i$ any blind table takes the same value on $w$ and
+$\tau_i w$. It errs on exactly one of the two. Its error at $P$ is
+therefore $1/2$, and its change at $\rho_j$ is bounded by
+$\|\rho_j-P\|_1$. The bound is common to all tables and sites. It
+also dominates each entrywise difference. This proves the two
+simultaneous conclusions.
+
+\lean{\file{SeparatedRows} uses the elementary supporting inequality
+$2xsZ\le x^2+Z^2$. \file{Vanishing} gives the limiting estimate for
+any bounded observable with arbitrarily many pairwise decorrelated
+translates. \file{AllWords} applies it to the indicator of one row.}
+\newpage
+
+\section{Optimal matching along the paths}
+
+For Theorem~\ref{th:gap}, call the edge starting at $n$ eligible when
+$A(n+D)=\tau_i A(n)$. Its limiting frequency is $p$. Requiring the
+initial sign at $i$ to be negative reduces the frequency to $p/2$.
+No two edges with this orientation can share an endpoint.
+
+To use both orientations, scan each residue class modulo $D$ in
+increasing order. Accept an eligible edge unless its predecessor was
+accepted. Denote its acceptance indicator by $G(n)$ and its eligibility
+indicator by $E(n)$. For all positive integers $n$,
+\[
+ G(n+D)=E(n+D)(1-G(n)).
+\]
+This algorithm is optimal on every finite prefix. Map an edge of
+another matching to itself if accepted and to the preceding edge
+otherwise. The image edge is accepted and belongs to the prefix.
+A collision would require consecutive edges in the other matching,
+which is impossible.
+
+\subsection*{Calculating the optimum}
+A run of $r$ eligible edges determines the next $r$ rows uniquely from
+the first row. Thus its ordinary frequency is $p^r$. There are $2^k$
+choices for the first row among $2^{k(r+1)}$ equally frequent lists.
+For $r\ge0$ set
+\[
+ Z_r(n)=G(n)\prod_{j=1}^r E(n+jD),\qquad
+ z_r(X)=X^{-1}\sum_{n=1}^X Z_r(n).
+\]
+The recursion partitions each run of $r+1$ edges exactly,
+\[
+ Z_r(n+D)+Z_{r+1}(n)=\prod_{j=1}^{r+1} E(n+jD).
+\]
+Since shifting a bounded prefix average by $D$ costs at most $2D/X$,
+\begin{equation}\label{eq:path}
+ z_r(X)+z_{r+1}(X)\longrightarrow p^{r+1}.
+\end{equation}
+This step does not assert the existence of either individual limit.
+
+\lean{\app{} proves the finite injection in \texttt{optimum} and
+the run count in \texttt{run\_limit}. The common gap is the one
+constructed on page~3.}
+\newpage
+
+\section{Closing the alternating recursion}
+
+Put $y_r=p^{r+1}/(1+p)$. Then $y_r+y_{r+1}=p^{r+1}$. Positivity
+and \eqref{eq:path} give
+$\limsup_X |z_r(X)-y_r|\le p^{r+1}$. Subtract the two recursions.
+For every fixed $L\ge0$, iteration yields
+\[
+ \limsup_X |z_r(X)-y_r|\le p^{r+L+1}.
+\]
+Let $L$ tend to infinity with $r=0$. We get the density
+$p/(1+p)=1/(2^k+1)$. Keeping only starts through $X-D$ changes the
+normalized count by at most $D/X$, proving Theorem~\ref{th:gap}.
+
+\subsection*{Consequences for the original thresholds}
+In Theorems 1.1 and 1.2 of the article one may use $N=2$ and
+$\delta=2^{-k-1}$ for every positive tolerance. The exceptional weights
+then tend to zero. For two sites the limiting correlation is zero,
+and Jensen's inequality gives the convex comparison in Theorem 1.3.
+All projections have full support in the limiting law.
+
+For a prescribed site the fraction of endpoint mass that can be
+matched while preserving \emph{all} other coordinates is
+\[
+ m_i^{\rm strict}(\rho)=\sum_{w\in\W}\min(\rho(w),\rho(\tau_i w)).
+\]
+Each unordered pair contributes twice its smaller mass. The value
+at $P$ is one, and the loss is bounded by $2\|\rho-P\|_1$ simultaneously
+for every $i$. For $k\ge1$ the absolute bias of the product is at most
+$\|\rho-P\|_1$ by cancellation at $P$. Hence the mean of the smallest
+strictly matched fraction tends to one and the mean absolute bias tends
+to zero. This strengthens both parts of Proposition 6.1. Preserving
+only the product of the remaining signs can only increase the usable
+fraction.
+
+\lean{\file{Matched} and \app{} give the two limits. The result
+\texttt{optimal\_gap} gives the asymptotic count, while
+\texttt{exact\_matching} gives the finite optimality certificate.}
+\newpage
+
+\section{Inputs and verification}\label{sec:check}
+
+The two new proofs have different requirements. Pairwise decorrelation
+of each centred row indicator along a separated sequence of translates
+suffices for Theorem~\ref{th:local}. The exact matching calculation
+uses arbitrarily long runs of copies of a row. For any given truncation
+of \eqref{eq:path} it still uses only a fixed finite family of forms.
+
+The arithmetic input comes from
+\href{https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d}{Vlado Vojdanovski's ordinary Chowla development},
+which takes Dirichlet GRH in a primitive-character zero formulation.
+The proof of the needed half-plane assertion is from
+\href{https://github.com/Goldbach-Proofs/binary-goldbach-chowla/tree/ed8973cdab5372e520a9be0f301d96791eddc615}{the GRH development in binary-goldbach-chowla}.
+The latter includes Levent Alp\"oge's proof in the edition by Anthropic.
+The \href{https://github.com/Vulkin-prog/quartic-liouville-below-half-lean/tree/391057a40e2a72ee0b917a390eaf07275331efa1/scripts/chowla}{pinned compatibility proof}
+checks the treatment of the level-one character, the trivial zeros
+of each parity and reflection under the functional equation. Its
+\href{https://github.com/Vulkin-prog/quartic-liouville-below-half-lean/blob/391057a40e2a72ee0b917a390eaf07275331efa1/scripts/chowla/NOTICE}{software credits}
+list the upstream projects and the adaptations to Lean 4.37.0-rc2.
+
+\subsection*{Two checks in the same repository}
+The \href{\repo/blob/030109dc03508deae7e13d3dc7b59875edeccf22/docs/validation.json}{comparison report}
+covers the general statements, including the local theorem with a
+global frequency hypothesis and the oriented matching at a common
+gap. The
+\href{\repo/blob/030109dc03508deae7e13d3dc7b59875edeccf22/docs/affine.json}{arithmetic report}
+covers the discharge of the frequency inputs and the optimum with
+both orientations. It records 23 axiom checks and a kernel replay of
+\app. The \href{\repo/blob/030109dc03508deae7e13d3dc7b59875edeccf22/scripts/affine/README.md}{instructions}
+specify how to build the external libraries. The extension to every
+admissible gap in the statement of Theorem~\ref{th:gap} is the argument
+by ratios on page~3. The existence of one common gap is the arithmetic
+theorem stated in the Lean file.
+
+This is a supplemental proof note. It does not replace the original
+article or settle all of its auxiliary assertions for general stationary
+systems. The statements about the original thresholds use the explicit
+translations on page~6.
+
+\smallskip
+{\small Source article by Brice Pouly under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+This adaptation was drafted by OpenAI Codex (GPT-6) and is available
+under the same licence. The software uses Apache-2.0.}
+\end{document}
