@@ -32,7 +32,7 @@ public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Separation.Hausdorff
 
 /-!
-# Projection counts, short periods and prediction on Liouville blocks
+# Prediction on labelled blocks, fixed-gap matchings and projection counts
 
 The definitions are repeated in the independent statement file. This module
 keeps the import order and compiler-generated proof names consistent.
@@ -277,6 +277,102 @@ def penalty {ι : Type} [Fintype ι] (p : Word ι → ℝ) (τ n : ℕ → ℝ) 
 
 /-- Convex test for predicting a prescribed site. -/
 def predictorTest (N : ℕ) (e : ℝ) := max (1-N*e) 0
+
+/-- The harmonic cost of changing labels, including a possible last cut. -/
+def seams (u v : ℕ) (b : ℕ → ℕ) :=
+  harm u v (fun n => if b n=b (n+1) then 0 else 1)
+
+/-- Admissible labelled windows. Labels may depend on the entire input,
+may be reused and need not follow the order of the blocks. -/
+def sparseSeams (U V : ℕ → ℕ) (B : ℕ → ℕ → ℕ) :=
+  (∀ᶠ i in atTop, 0<U i ∧ U i<V i) ∧ Tendsto (fun i => volume (U i) (V i)) atTop atTop ∧
+  Tendsto (fun i => seams (U i) (V i) (B i) / volume (U i) (V i)) atTop (𝓝 0)
+
+/-- A fixed bank, sampled at large spacings after an optional initial translation. -/
+def bank (M : ℕ) (T : ℕ → ℕ) (f : ℕ → ℝ) (n : ℕ) :=
+  ∑ i ∈ range M, f (n+T i)
+
+/-- The fair law on any finite binary alphabet. -/
+def flat {ι : Type} [Fintype ι] (_ : Word ι) := ((2:ℝ)^Fintype.card ι)⁻¹
+
+/-- One specified row of the signal. -/
+def hit {ι : Type} (a : ℕ → Word ι) (w : Word ι) (n : ℕ) : ℝ := if a n=w then 1 else 0
+
+/-- Total harmonic weight of one label. -/
+def blockMass (u v : ℕ) (b : ℕ → ℕ) (j : ℕ) := cell u v b (fun _ => 1) j
+
+/-- The empirical law on the sites bearing one label. -/
+def blockLaw {ι : Type} (a : ℕ → Word ι) (u v : ℕ) (b : ℕ → ℕ) (j : ℕ) (w : Word ι) :=
+  cell u v b (hit a w) j / blockMass u v b j
+
+/-- Twice the total variation from independent fair signs. -/
+def spread {ι : Type} [Fintype ι] (p : Word ι → ℝ) := ∑ w, |p w-flat w|
+
+/-- Sample a label proportionally to its mass. -/
+def sampleBlocks {ι : Type} (a : ℕ → Word ι) (u v : ℕ) (b : ℕ → ℕ)
+    (g : (Word ι → ℝ) → ℝ) :=
+  (∑ j∈(Ico u v).image b, blockMass u v b j * g (blockLaw a u v b j)) / volume u v
+
+/-- Every row has translates with pairwise vanishing centred correlation.
+The translations are chosen once and the number eventually used is finite. -/
+def balancedRows {ι : Type} [Fintype ι] (U V : ℕ → ℕ) (a : ℕ → Word ι) :=
+  ∀ w : Word ι, ∃ T : ℕ → ℕ, ∀ i j, i≠j → Tendsto (fun m =>
+    harm (U m) (V m) (fun n =>
+      (hit a w (n+T i)-flat w)*(hit a w (n+T j)-flat w)) / volume (U m) (V m))
+    atTop (𝓝 0)
+
+/-- A simultaneous failure, permitting both the site and the rule to vary.
+The word test here also covers upward deviations. -/
+def failure {ι : Type} [Fintype ι] (ε : ℝ) (p : Word ι → ℝ) : ℝ :=
+  if (∃ w, ε ≤ |p w-flat w|) ∨ (∃ i P, blind i P ∧ ε ≤ |loss p i P-1/2|) then 1 else 0
+
+/-- The arbitrary choice of signs on nonpositive arguments is retained. -/
+def reads {ι : Type} (a : ℕ → Word ι) (A : ι → ℕ) (b : ι → ℤ) :=
+  ∀ (n : ℕ) j, 0 < (A j:ℤ)*n+b j →
+    (a n j=true ↔ ArithmeticFunction.liouville ((A j:ℤ)*n+b j).toNat=1)
+
+/-- Fixed affine signs for nonnegative offsets. -/
+def rows {ι : Type} (A C : ι → ℕ) (n : ℕ) (j : ι) : Bool :=
+  decide (ArithmeticFunction.liouville (A j*n+C j)=1)
+
+/-- One global harmonic hypothesis with no partitions or policies. -/
+def globalWords (U V : ℕ → ℕ) :=
+  ∀ (ι : Type) [Fintype ι] (A C : ι → ℕ), (∀ i, 0<A i) →
+    (∀ i j, A i*C j=A j*C i → i=j) → ∀ w : Word ι,
+      Tendsto (fun m => harm (U m) (V m) (hit (rows A C) w)/volume (U m) (V m))
+        atTop (𝓝 (flat w))
+
+/-- Fraction of mass usable as endpoints when every other coordinate stays fixed. -/
+def strictMass {ι : Type} [Fintype ι] (p : Word ι → ℝ) (i : ι) :=
+  ∑ w, min (p w) (p (turn i w))
+
+/-- Worst choice of a hidden site. -/
+def worstMass {ι : Type} [Fintype ι] [Nonempty ι] (p : Word ι → ℝ) :=
+  univ.inf' univ_nonempty (strictMass p)
+
+/-- Absolute bias of the product of all the signs. -/
+def jointBias {ι : Type} [Fintype ι] (p : Word ι → ℝ) :=
+  |∑ w, p w * ∏ i, sign (w i)|
+
+/-- The unpartitioned ordinary counterpart, starting at one. -/
+def prefixWords :=
+  ∀ (ι : Type) [Fintype ι] (A C : ι → ℕ), (∀ i, 0<A i) →
+    (∀ i j, A i*C j=A j*C i → i=j) → ∀ w : Word ι,
+      Tendsto (fun N : ℕ => (∑ n ∈ Icc 1 N, hit (rows A C) w n)/(N:ℝ))
+        atTop (𝓝 (flat w))
+
+/-- Two copies of the word with exactly one change. -/
+def paired {ι : Type} (i : ι) (w : Word ι) (p : ι × Bool) :=
+  if p.2 then turn i w p.1 else w p.1
+
+/-- Candidate start positions after translating by S. The hidden bit is
+always false at the first endpoint and true at the second. -/
+def starts {ι : Type} (a : ℕ → Word ι) (i : ι) (S D N : ℕ) :=
+  (Icc 1 N).filter fun n => a (n+S) i=false ∧ a (n+S+D)=turn i (a (n+S))
+
+/-- Actual starts of the disjoint pairs in the positive prefix up to X. -/
+def links {ι : Type} (a : ℕ → Word ι) (i : ι) (S D X : ℕ) :=
+  (starts a i S D (X-(S+D))).image (·+S)
 
 end
 end LocalPrediction

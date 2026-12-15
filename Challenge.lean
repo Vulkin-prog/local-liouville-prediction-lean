@@ -32,7 +32,7 @@ public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Separation.Hausdorff
 
 /-!
-# Projection counts, short periods and prediction on Liouville blocks
+# Prediction on labelled blocks, fixed-gap matchings and projection counts
 
 The independent statement file uses Mathlib only.
 -/
@@ -276,6 +276,190 @@ def penalty {ι : Type} [Fintype ι] (p : Word ι → ℝ) (τ n : ℕ → ℝ) 
 
 /-- Convex test for predicting a prescribed site. -/
 def predictorTest (N : ℕ) (e : ℝ) := max (1-N*e) 0
+
+/-- The harmonic cost of changing labels, including a possible last cut. -/
+def seams (u v : ℕ) (b : ℕ → ℕ) :=
+  harm u v (fun n => if b n=b (n+1) then 0 else 1)
+
+/-- Admissible labelled windows. Labels may depend on the entire input,
+may be reused and need not follow the order of the blocks. -/
+def sparseSeams (U V : ℕ → ℕ) (B : ℕ → ℕ → ℕ) :=
+  (∀ᶠ i in atTop, 0<U i ∧ U i<V i) ∧ Tendsto (fun i => volume (U i) (V i)) atTop atTop ∧
+  Tendsto (fun i => seams (U i) (V i) (B i) / volume (U i) (V i)) atTop (𝓝 0)
+
+/-- A fixed bank, sampled at large spacings after an optional initial translation. -/
+def bank (M : ℕ) (T : ℕ → ℕ) (f : ℕ → ℝ) (n : ℕ) :=
+  ∑ i ∈ range M, f (n+T i)
+
+/-- The fair law on any finite binary alphabet. -/
+def flat {ι : Type} [Fintype ι] (_ : Word ι) := ((2:ℝ)^Fintype.card ι)⁻¹
+
+/-- One specified row of the signal. -/
+def hit {ι : Type} (a : ℕ → Word ι) (w : Word ι) (n : ℕ) : ℝ := if a n=w then 1 else 0
+
+/-- Total harmonic weight of one label. -/
+def blockMass (u v : ℕ) (b : ℕ → ℕ) (j : ℕ) := cell u v b (fun _ => 1) j
+
+/-- The empirical law on the sites bearing one label. -/
+def blockLaw {ι : Type} (a : ℕ → Word ι) (u v : ℕ) (b : ℕ → ℕ) (j : ℕ) (w : Word ι) :=
+  cell u v b (hit a w) j / blockMass u v b j
+
+/-- Twice the total variation from independent fair signs. -/
+def spread {ι : Type} [Fintype ι] (p : Word ι → ℝ) := ∑ w, |p w-flat w|
+
+/-- Sample a label proportionally to its mass. -/
+def sampleBlocks {ι : Type} (a : ℕ → Word ι) (u v : ℕ) (b : ℕ → ℕ)
+    (g : (Word ι → ℝ) → ℝ) :=
+  (∑ j∈(Ico u v).image b, blockMass u v b j * g (blockLaw a u v b j)) / volume u v
+
+/-- Every row has translates with pairwise vanishing centred correlation.
+The translations are chosen once and the number eventually used is finite. -/
+def balancedRows {ι : Type} [Fintype ι] (U V : ℕ → ℕ) (a : ℕ → Word ι) :=
+  ∀ w : Word ι, ∃ T : ℕ → ℕ, ∀ i j, i≠j → Tendsto (fun m =>
+    harm (U m) (V m) (fun n =>
+      (hit a w (n+T i)-flat w)*(hit a w (n+T j)-flat w)) / volume (U m) (V m))
+    atTop (𝓝 0)
+
+/-- A simultaneous failure, permitting both the site and the rule to vary.
+The word test here also covers upward deviations. -/
+def failure {ι : Type} [Fintype ι] (ε : ℝ) (p : Word ι → ℝ) : ℝ :=
+  if (∃ w, ε ≤ |p w-flat w|) ∨ (∃ i P, blind i P ∧ ε ≤ |loss p i P-1/2|) then 1 else 0
+
+/-- The arbitrary choice of signs on nonpositive arguments is retained. -/
+def reads {ι : Type} (a : ℕ → Word ι) (A : ι → ℕ) (b : ι → ℤ) :=
+  ∀ (n : ℕ) j, 0 < (A j:ℤ)*n+b j →
+    (a n j=true ↔ ArithmeticFunction.liouville ((A j:ℤ)*n+b j).toNat=1)
+
+/-- Fixed affine signs for nonnegative offsets. -/
+def rows {ι : Type} (A C : ι → ℕ) (n : ℕ) (j : ι) : Bool :=
+  decide (ArithmeticFunction.liouville (A j*n+C j)=1)
+
+/-- One global harmonic hypothesis with no partitions or policies. -/
+def globalWords (U V : ℕ → ℕ) :=
+  ∀ (ι : Type) [Fintype ι] (A C : ι → ℕ), (∀ i, 0<A i) →
+    (∀ i j, A i*C j=A j*C i → i=j) → ∀ w : Word ι,
+      Tendsto (fun m => harm (U m) (V m) (hit (rows A C) w)/volume (U m) (V m))
+        atTop (𝓝 (flat w))
+
+/-- Fraction of mass usable as endpoints when every other coordinate stays fixed. -/
+def strictMass {ι : Type} [Fintype ι] (p : Word ι → ℝ) (i : ι) :=
+  ∑ w, min (p w) (p (turn i w))
+
+/-- Worst choice of a hidden site. -/
+def worstMass {ι : Type} [Fintype ι] [Nonempty ι] (p : Word ι → ℝ) :=
+  univ.inf' univ_nonempty (strictMass p)
+
+/-- Absolute bias of the product of all the signs. -/
+def jointBias {ι : Type} [Fintype ι] (p : Word ι → ℝ) :=
+  |∑ w, p w * ∏ i, sign (w i)|
+
+/-- The unpartitioned ordinary counterpart, starting at one. -/
+def prefixWords :=
+  ∀ (ι : Type) [Fintype ι] (A C : ι → ℕ), (∀ i, 0<A i) →
+    (∀ i j, A i*C j=A j*C i → i=j) → ∀ w : Word ι,
+      Tendsto (fun N : ℕ => (∑ n ∈ Icc 1 N, hit (rows A C) w n)/(N:ℝ))
+        atTop (𝓝 (flat w))
+
+/-- Two copies of the word with exactly one change. -/
+def paired {ι : Type} (i : ι) (w : Word ι) (p : ι × Bool) :=
+  if p.2 then turn i w p.1 else w p.1
+
+/-- Candidate start positions after translating by S. The hidden bit is
+always false at the first endpoint and true at the second. -/
+def starts {ι : Type} (a : ℕ → Word ι) (i : ι) (S D N : ℕ) :=
+  (Icc 1 N).filter fun n => a (n+S) i=false ∧ a (n+S+D)=turn i (a (n+S))
+
+/-- Actual starts of the disjoint pairs in the positive prefix up to X. -/
+def links {ι : Type} (a : ℕ → Word ι) (i : ι) (S D X : ℕ) :=
+  (starts a i S D (X-(S+D))).image (·+S)
+
+/-- Mean variation, simultaneous word and prediction estimates, and the
+full weak limit in one conclusion. -/
+theorem Results.local_laws {ι : Type} [Fintype ι] {A : ι → ℕ} {b : ι → ℤ} {a : ℕ → Word ι} {U V : ℕ → ℕ} {B : ℕ → ℕ → ℕ}  (hb : sparseSeams U V B) (hg : globalWords U V)
+    (ha : ∀ i, 0<A i) (hs : ∀ i j, (A i:ℤ)*b j=(A j:ℤ)*b i → i=j) (hr : reads a A b) :
+    Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) spread) atTop (𝓝 0) ∧
+    (∀ ε : ℝ, 0<ε → Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) (failure ε))
+      atTop (𝓝 0)) ∧
+    ∀ g : (Word ι → ℝ) → ℝ, ContinuousAt g flat → ∀ M : ℝ, (∀ p, |g p|≤M) →
+      Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) g) atTop (𝓝 (g flat)) := by sorry
+
+/-- A single and a double copy of the list suffice. The initial translate
+removes arbitrary exceptional values at nonpositive arguments. -/
+theorem Results.pairwise_rows {ι : Type} [Fintype ι] {A : ι → ℕ} {b : ι → ℤ} {a : ℕ → Word ι} {U V : ℕ → ℕ} {B : ℕ → ℕ → ℕ}  (hb : sparseSeams U V B) (hg : globalWords U V)
+    (ha : ∀ i, 0<A i) (hs : ∀ i j, (A i:ℤ)*b j=(A j:ℤ)*b i → i=j) (hr : reads a A b) :
+    balancedRows U V a := by sorry
+
+/-- Convergence in mean total variation, with a factor two in the definition. -/
+theorem Results.spread_limit {ι : Type} [Fintype ι] {U V : ℕ → ℕ} {B : ℕ → ℕ → ℕ} {a : ℕ → Word ι}  (hb : sparseSeams U V B) (ha : balancedRows U V a) :
+    Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) spread) atTop (𝓝 0) := by sorry
+
+/-- Weak convergence to the point mass. The test need only be continuous
+at the fair law. No subsequence or independence of the cuts is required. -/
+theorem Results.test_limit {ι : Type} [Fintype ι] {U V : ℕ → ℕ} {B : ℕ → ℕ → ℕ} {a : ℕ → Word ι}  (hb : sparseSeams U V B) (ha : balancedRows U V a)
+    (g : (Word ι → ℝ) → ℝ) (hg : ContinuousAt g flat) (M : ℝ) (hm : ∀ p, |g p| ≤ M) :
+    Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) g) atTop (𝓝 (g flat)) := by sorry
+
+/-- The mass of blocks failing any one of the simultaneous tests tends to zero. -/
+theorem Results.failure_limit {ι : Type} [Fintype ι] {U V : ℕ → ℕ} {B : ℕ → ℕ → ℕ} {a : ℕ → Word ι}  (hb : sparseSeams U V B) (ha : balancedRows U V a) {ε : ℝ} (he : 0<ε) :
+    Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) (failure ε)) atTop (𝓝 0) := by sorry
+
+/-- All nonempty product biases vanish and the mean of the worst strict
+matched fraction tends to one. The latter costs no relaxation of the context. -/
+theorem Results.matching_limits {ι : Type} [Fintype ι] {U V : ℕ → ℕ} {B : ℕ → ℕ → ℕ} {a : ℕ → Word ι}  [Nonempty ι] (hb : sparseSeams U V B) (ha : balancedRows U V a) :
+    Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) jointBias) atTop (𝓝 0) ∧
+    Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) worstMass) atTop (𝓝 1) := by sorry
+
+/-- Even a table tailored to the label has error exactly one half under the fair law. -/
+theorem Results.flat_error {ι : Type} [Fintype ι]  (i : ι) (P : Word ι → Bool) (hp : blind i P) :
+    loss flat i P = 1/2 := by sorry
+
+/-- Cost of requiring all other coordinates to remain fixed. -/
+theorem Results.worst_cost {ι : Type} [Fintype ι]  [Nonempty ι] (p : Word ι → ℝ) :
+    |worstMass p-1| ≤ 2*spread p := by sorry
+
+/-- Any full product bias costs at most the distance in mass. -/
+theorem Results.bias_cost {ι : Type} [Fintype ι]  [Nonempty ι] (p : Word ι → ℝ) : jointBias p ≤ spread p := by sorry
+
+/-- A common fixed gap for every site. The matching at each site has exact
+density 2^(-k-1), with a prescribed orientation and no collisions. -/
+theorem Results.fixed_pairs {ι : Type} [Fintype ι] {A : ι → ℕ} {b : ι → ℤ} {a : ℕ → Word ι}
+    (hg : prefixWords) (ha : ∀ i, 0<A i)
+    (hs : ∀ i j, (A i:ℤ)*b j=(A j:ℤ)*b i → i=j) (hr : reads a A b) :
+    ∃ S D : ℕ, 0<D ∧ ∀ i : ι, Tendsto
+      (fun X : ℕ => ((links a i S D X).card:ℝ)/X) atTop (𝓝 (((2:ℝ)^Fintype.card ι)⁻¹/2)) := by sorry
+
+/-- Endpoint validity, disjointness and the exact sign change. -/
+theorem Results.links_correct {ι : Type} (a : ℕ → Word ι) (i : ι) (S D X : ℕ) :
+    ∀ n ∈ links a i S D X, 1 ≤ n ∧ n+D ≤ X ∧ n+D ∉ links a i S D X ∧
+      a n i=false ∧ a (n+D) i=true ∧ ∀ j, j≠i → a (n+D) j=a n j := by sorry
+
+/-- Asymptotic decorrelation of a fixed bank of arbitrary size suffices,
+even if a rule selects block labels after seeing every entry. -/
+theorem Results.local_vanish {U V : ℕ → ℕ} {B : ℕ → ℕ → ℕ} {f : ℕ → ℝ}  (hb : sparseSeams U V B) (hf : ∀ n, 0<n → |f n| ≤ 1)
+    (T : ℕ → ℕ)
+    (hc : ∀ i j : ℕ, i≠j → Tendsto (fun m => harm (U m) (V m)
+      (fun n => f (n+T i)*f (n+T j)) / volume (U m) (V m)) atTop (𝓝 0)) :
+    Tendsto (fun m => localSum (U m) (V m) (B m) f / volume (U m) (V m)) atTop (𝓝 0) := by sorry
+
+/-- A one-sided correlation bound suffices. There is no independence assumption
+on the choice of the labels or on the choice of the predicting rule. -/
+theorem Results.local_bank {u v M : ℕ} {f : ℕ → ℝ} {T : ℕ → ℕ}  (hu : 0<u) (hv : u≤v) (hM : 0<M) (hw : 0≤volume u v)
+    (hf : ∀ n, 0<n → |f n| ≤ 1) (b : ℕ → ℕ)
+    (hc : ∀ i∈range M, ∀ j∈range M, i≠j →
+      harm u v (fun n => f (n+T i)*f (n+T j)) ≤ volume u v/M)
+    {ε : ℝ} (he : 0<ε) (hm : 8 ≤ ε^2 * M)
+    (hb : ∀ i∈range M, T i*(2/(u:ℝ) + 2*seams u v b) ≤ ε/2 * volume u v) :
+    localSum u v b f ≤ ε*volume u v := by sorry
+
+/-- A single modulus separates all original roots and all translates.
+Its size is independent of the number of rows to be used. -/
+theorem Results.spacing {ι : Type} [Fintype ι] {A C : ι → ℕ}  (ha : ∀ i, 0<A i) (hs : ∀ i j, A i*C j=A j*C i → i=j) :
+    ∃ D : ℕ, 0<D ∧ ∀ i j t s, A i*(C j+A j*(D*s))=A j*(C i+A i*(D*t)) → i=j ∧ t=s := by sorry
+
+/-- Add one to the observable before telescoping. The whole harmonic
+translation error is then charged to the first site. -/
+theorem Results.harm_translate {u v : ℕ} {f : ℕ → ℝ}  (hu : 0<u) (hv : u≤v) (hf : ∀ n, 0<n → |f n| ≤ 1) :
+    harm u v f ≤ harm u v (fun n => f (n+1)) + 2/u := by sorry
 
 /-- Single conditional test shared by the rectangle and exact prediction arguments. -/
 theorem Results.conditional_test {Ω : Type} [m₀ : MeasurableSpace Ω] {μ : Measure Ω}  {J : Type} [Fintype J] (m : MeasurableSpace Ω)

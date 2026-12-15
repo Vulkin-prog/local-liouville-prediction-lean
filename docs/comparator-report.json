@@ -8,20 +8,21 @@
    {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
    "lean4lean":
    {"output":
-    {"proc": {"stdout": "checked 38637 declarations\n", "stderr": ""}},
+    {"proc": {"stdout": "checked 38793 declarations\n", "stderr": ""}},
     "judgement": "success"},
    "con-ron":
    {"output":
     {"proc":
-     {"stdout": "con-ron: accepted 38640 declarations (--verified)\n",
-      "stderr": ""}},
+     {"stdout": "con-ron: accepted 38796 declarations (--verified)\n",
+      "stderr":
+      "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\n"}},
     "judgement": "success"},
    "con-leche":
    {"output":
     {"proc":
-     {"stdout": "con-leche: accepted 38640 declarations (--verified)\n",
+     {"stdout": "con-leche: accepted 38796 declarations (--verified)\n",
       "stderr":
-      "con-leche: stats: phases: parse 0.5s (index 0.0s), check 5.5s\ncon-leche: stats: check pool: 5.524s wall, 5 workers, 38640 records, busy 27.513s (99.6%); tail 0.023s after the last start, 5 busy then, 0.049s worker-time in it (42.5%)\ncon-leche: stats: peak RSS 0.40 GiB\n"}},
+      "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 0.7s (index 0.0s), check 6.8s\ncon-leche: stats: check pool: 6.809s wall, 5 workers, 38796 records, busy 33.881s (99.5%); tail 0.026s after the last start, 5 busy then, 0.047s worker-time in it (34.9%)\ncon-leche: stats: peak RSS 0.42 GiB\n"}},
     "judgement": "success"},
    "Lean paranoid":
    {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
@@ -33,7 +34,22 @@
   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
   "config":
   {"theorem_names":
-   ["LocalPrediction.Results.conditional_test",
+   ["LocalPrediction.Results.local_laws",
+    "LocalPrediction.Results.pairwise_rows",
+    "LocalPrediction.Results.spread_limit",
+    "LocalPrediction.Results.test_limit",
+    "LocalPrediction.Results.failure_limit",
+    "LocalPrediction.Results.matching_limits",
+    "LocalPrediction.Results.flat_error",
+    "LocalPrediction.Results.worst_cost",
+    "LocalPrediction.Results.bias_cost",
+    "LocalPrediction.Results.fixed_pairs",
+    "LocalPrediction.Results.links_correct",
+    "LocalPrediction.Results.local_vanish",
+    "LocalPrediction.Results.local_bank",
+    "LocalPrediction.Results.spacing",
+    "LocalPrediction.Results.harm_translate",
+    "LocalPrediction.Results.conditional_test",
     "LocalPrediction.Results.exact_test",
     "LocalPrediction.Results.balance",
     "LocalPrediction.Results.rectangle",
@@ -90,14 +106,14 @@
   {"output":
    {"proc":
     {"stdout":
-     "✔ [6768/6804] Built LocalPrediction.BasisData (1.9s)\n✔ [6770/6804] Built LocalPrediction.Cube (1.6s)\n✔ [6772/6804] Built LocalPrediction.Consequences (1.6s)\n✔ [6774/6804] Built LocalPrediction.Seed (1.7s)\n✔ [6776/6804] Built LocalPrediction.Rectangle (1.0s)\n✔ [6778/6804] Built LocalPrediction.Growth (1.4s)\n✔ [6780/6804] Built LocalPrediction.Harmonic (1.7s)\n✔ [6782/6804] Built LocalPrediction.Corners (1.8s)\n✔ [6784/6804] Built LocalPrediction.Spectrum (1.4s)\n✔ [6786/6804] Built LocalPrediction.Descendants (3.3s)\n✔ [6788/6804] Built LocalPrediction.Isotropy (2.2s)\n✔ [6790/6804] Built LocalPrediction.LocalProduct (2.0s)\n✔ [6792/6804] Built LocalPrediction.Runs (2.2s)\n✔ [6794/6804] Built LocalPrediction.Conditional (2.7s)\n✔ [6796/6804] Built LocalPrediction.Pair (3.4s)\n✔ [6798/6804] Built LocalPrediction.Thresholds (2.0s)\n✔ [6800/6804] Built LocalPrediction (1.3s)\n✔ [6802/6804] Built Solution (2.3s)\nBuild completed successfully (6804 jobs).\n",
+     "✔ [6768/6824] Built LocalPrediction.BasisData (2.2s)\n✔ [6770/6824] Built LocalPrediction.Cube (1.8s)\n✔ [6772/6824] Built LocalPrediction.Seed (1.6s)\n✔ [6774/6824] Built LocalPrediction.Consequences (1.6s)\n✔ [6776/6824] Built LocalPrediction.Rectangle (1.9s)\n✔ [6778/6824] Built LocalPrediction.Growth (1.7s)\n✔ [6780/6824] Built LocalPrediction.Harmonic (1.9s)\n✔ [6782/6824] Built LocalPrediction.Corners (1.0s)\n✔ [6784/6824] Built LocalPrediction.Spectrum (1.5s)\n✔ [6786/6824] Built LocalPrediction.Descendants (2.8s)\n✔ [6788/6824] Built LocalPrediction.Isotropy (1.9s)\n✔ [6790/6824] Built LocalPrediction.LocalProduct (2.1s)\n✔ [6792/6824] Built LocalPrediction.Runs (2.4s)\n✔ [6794/6824] Built LocalPrediction.Conditional (3.1s)\n✔ [6796/6824] Built LocalPrediction.Drift (2.3s)\n✔ [6798/6824] Built LocalPrediction.Pair (4.3s)\n✔ [6800/6824] Built LocalPrediction.SeparatedRows (2.1s)\n✔ [6802/6824] Built LocalPrediction.Thresholds (1.7s)\n✔ [6804/6824] Built LocalPrediction.Vanishing (1.8s)\n✔ [6806/6824] Built LocalPrediction.BlockLaws (1.7s)\n✔ [6808/6824] Built LocalPrediction.Collapse (1.5s)\n✔ [6810/6824] Built LocalPrediction.AffineBank (1.2s)\n✔ [6812/6824] Built LocalPrediction.AllWords (1.4s)\n✔ [6814/6824] Built LocalPrediction.Matched (1.2s)\n✔ [6816/6824] Built LocalPrediction.Gap (1.6s)\n✔ [6818/6824] Built LocalPrediction.FixedGap (1.4s)\n✔ [6820/6824] Built LocalPrediction (981ms)\n✔ [6822/6824] Built Solution (1.0s)\nBuild completed successfully (6824 jobs).\n",
      "stderr": ""}},
    "judgement": "success"},
   "build_challenge":
   {"output":
    {"proc":
     {"stdout":
-     "⚠ [6767/6769] Built Challenge (2.6s)\nwarning: Challenge.lean:281:8: declaration uses `sorry`\nwarning: Challenge.lean:290:8: declaration uses `sorry`\nwarning: Challenge.lean:300:8: declaration uses `sorry`\nwarning: Challenge.lean:306:8: declaration uses `sorry`\nwarning: Challenge.lean:313:8: declaration uses `sorry`\nwarning: Challenge.lean:317:8: declaration uses `sorry`\nwarning: Challenge.lean:320:8: declaration uses `sorry`\nwarning: Challenge.lean:324:8: declaration uses `sorry`\nwarning: Challenge.lean:331:8: declaration uses `sorry`\nwarning: Challenge.lean:340:8: declaration uses `sorry`\nwarning: Challenge.lean:344:8: declaration uses `sorry`\nwarning: Challenge.lean:347:8: declaration uses `sorry`\nwarning: Challenge.lean:351:8: declaration uses `sorry`\nwarning: Challenge.lean:356:8: declaration uses `sorry`\nwarning: Challenge.lean:360:8: declaration uses `sorry`\nwarning: Challenge.lean:365:8: declaration uses `sorry`\nwarning: Challenge.lean:370:8: declaration uses `sorry`\nwarning: Challenge.lean:378:8: declaration uses `sorry`\nwarning: Challenge.lean:388:8: declaration uses `sorry`\nwarning: Challenge.lean:397:8: declaration uses `sorry`\nwarning: Challenge.lean:406:8: declaration uses `sorry`\nwarning: Challenge.lean:422:8: declaration uses `sorry`\nwarning: Challenge.lean:426:8: declaration uses `sorry`\nwarning: Challenge.lean:433:8: declaration uses `sorry`\nwarning: Challenge.lean:437:8: declaration uses `sorry`\nwarning: Challenge.lean:440:8: declaration uses `sorry`\nwarning: Challenge.lean:443:8: declaration uses `sorry`\nwarning: Challenge.lean:449:8: declaration uses `sorry`\nwarning: Challenge.lean:453:8: declaration uses `sorry`\nwarning: Challenge.lean:457:8: declaration uses `sorry`\nwarning: Challenge.lean:462:8: declaration uses `sorry`\nwarning: Challenge.lean:469:8: declaration uses `sorry`\nwarning: Challenge.lean:477:8: declaration uses `sorry`\nwarning: Challenge.lean:485:8: declaration uses `sorry`\nwarning: Challenge.lean:490:8: declaration uses `sorry`\nwarning: Challenge.lean:497:8: declaration uses `sorry`\nwarning: Challenge.lean:505:8: declaration uses `sorry`\nwarning: Challenge.lean:510:8: declaration uses `sorry`\nwarning: Challenge.lean:514:8: declaration uses `sorry`\nwarning: Challenge.lean:520:8: declaration uses `sorry`\nwarning: Challenge.lean:525:8: declaration uses `sorry`\nwarning: Challenge.lean:530:8: declaration uses `sorry`\nwarning: Challenge.lean:536:8: declaration uses `sorry`\nwarning: Challenge.lean:541:8: declaration uses `sorry`\nwarning: Challenge.lean:546:8: declaration uses `sorry`\nwarning: Challenge.lean:552:8: declaration uses `sorry`\nBuild completed successfully (6769 jobs).\n",
+     "⚠ [6767/6769] Built Challenge (2.0s)\nwarning: Challenge.lean:378:8: declaration uses `sorry`\nwarning: Challenge.lean:388:8: declaration uses `sorry`\nwarning: Challenge.lean:393:8: declaration uses `sorry`\nwarning: Challenge.lean:398:8: declaration uses `sorry`\nwarning: Challenge.lean:403:8: declaration uses `sorry`\nwarning: Challenge.lean:408:8: declaration uses `sorry`\nwarning: Challenge.lean:413:8: declaration uses `sorry`\nwarning: Challenge.lean:417:8: declaration uses `sorry`\nwarning: Challenge.lean:421:8: declaration uses `sorry`\nwarning: Challenge.lean:425:8: declaration uses `sorry`\nwarning: Challenge.lean:432:8: declaration uses `sorry`\nwarning: Challenge.lean:438:8: declaration uses `sorry`\nwarning: Challenge.lean:446:8: declaration uses `sorry`\nwarning: Challenge.lean:456:8: declaration uses `sorry`\nwarning: Challenge.lean:461:8: declaration uses `sorry`\nwarning: Challenge.lean:465:8: declaration uses `sorry`\nwarning: Challenge.lean:474:8: declaration uses `sorry`\nwarning: Challenge.lean:484:8: declaration uses `sorry`\nwarning: Challenge.lean:490:8: declaration uses `sorry`\nwarning: Challenge.lean:497:8: declaration uses `sorry`\nwarning: Challenge.lean:501:8: declaration uses `sorry`\nwarning: Challenge.lean:504:8: declaration uses `sorry`\nwarning: Challenge.lean:508:8: declaration uses `sorry`\nwarning: Challenge.lean:515:8: declaration uses `sorry`\nwarning: Challenge.lean:524:8: declaration uses `sorry`\nwarning: Challenge.lean:528:8: declaration uses `sorry`\nwarning: Challenge.lean:531:8: declaration uses `sorry`\nwarning: Challenge.lean:535:8: declaration uses `sorry`\nwarning: Challenge.lean:540:8: declaration uses `sorry`\nwarning: Challenge.lean:544:8: declaration uses `sorry`\nwarning: Challenge.lean:549:8: declaration uses `sorry`\nwarning: Challenge.lean:554:8: declaration uses `sorry`\nwarning: Challenge.lean:562:8: declaration uses `sorry`\nwarning: Challenge.lean:572:8: declaration uses `sorry`\nwarning: Challenge.lean:581:8: declaration uses `sorry`\nwarning: Challenge.lean:590:8: declaration uses `sorry`\nwarning: Challenge.lean:606:8: declaration uses `sorry`\nwarning: Challenge.lean:610:8: declaration uses `sorry`\nwarning: Challenge.lean:617:8: declaration uses `sorry`\nwarning: Challenge.lean:621:8: declaration uses `sorry`\nwarning: Challenge.lean:624:8: declaration uses `sorry`\nwarning: Challenge.lean:627:8: declaration uses `sorry`\nwarning: Challenge.lean:633:8: declaration uses `sorry`\nwarning: Challenge.lean:637:8: declaration uses `sorry`\nwarning: Challenge.lean:641:8: declaration uses `sorry`\nwarning: Challenge.lean:646:8: declaration uses `sorry`\nwarning: Challenge.lean:653:8: declaration uses `sorry`\nwarning: Challenge.lean:661:8: declaration uses `sorry`\nwarning: Challenge.lean:669:8: declaration uses `sorry`\nwarning: Challenge.lean:674:8: declaration uses `sorry`\nwarning: Challenge.lean:681:8: declaration uses `sorry`\nwarning: Challenge.lean:689:8: declaration uses `sorry`\nwarning: Challenge.lean:694:8: declaration uses `sorry`\nwarning: Challenge.lean:698:8: declaration uses `sorry`\nwarning: Challenge.lean:704:8: declaration uses `sorry`\nwarning: Challenge.lean:709:8: declaration uses `sorry`\nwarning: Challenge.lean:714:8: declaration uses `sorry`\nwarning: Challenge.lean:720:8: declaration uses `sorry`\nwarning: Challenge.lean:725:8: declaration uses `sorry`\nwarning: Challenge.lean:730:8: declaration uses `sorry`\nwarning: Challenge.lean:736:8: declaration uses `sorry`\nBuild completed successfully (6769 jobs).\n",
      "stderr": ""}},
    "judgement": "success"}},
  "judgement": "accepted"}

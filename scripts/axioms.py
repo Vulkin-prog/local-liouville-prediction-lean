@@ -41,7 +41,7 @@ def audit():
         proc = subprocess.run(["lake", "env", "lean", str(src)], cwd=ROOT, text=True, capture_output=True)
     if proc.returncode:
         raise RuntimeError(proc.stdout + proc.stderr)
-    matches = re.findall(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", proc.stdout)
+    matches = re.findall(r"'(\S+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", proc.stdout)
     if len(matches) != len(names) or {n for n, _ in matches} != set(names):
         raise RuntimeError("incomplete audit\n" + proc.stdout)
     for name, axioms in matches:

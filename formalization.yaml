@@ -1,8 +1,8 @@
 version: v0.4
 project:
   name: Local prediction and coexistence of Liouville sign patterns
-  description: Conditional tests, a local proof of the projection bound, a cyclotomic period bound and
-    finite harmonic estimates for Liouville products.
+  description: Local laws, fixed-gap matching, a local proof of the projection bound, a cyclotomic period
+    bound and finite harmonic estimates.
   authors:
   - name: Brice Pouly
     github: Vulkin-prog
@@ -26,10 +26,11 @@ sources:
   id: https://doi.org/10.5281/zenodo.25165500
   type: paper
   relationship: formalizes
-  location: Sections 2–6, including Lemmas 3.1, 3.3, the prediction and threshold arguments and the quartic
+  location: Sections 1–6, including Lemmas 3.1, 3.3, the prediction and threshold arguments and the quartic
     descent.
-  note: Partial coverage. The array transfer, spectral comparison and density theorem inputs are not
-    included.
+  note: Partial coverage with a proof of the main conclusions from ordinary affine frequencies. These
+    frequencies are proved in a separate large build. The original array transfer, spectral comparison
+    and density theorem inputs are not included.
   license: CC-BY-4.0
 automation:
   methods:
@@ -58,8 +59,9 @@ status:
     all named in comparator.json.
 fidelity:
   divergences:
-  - No construction of the limiting array or proof of Proposition 2.1 is asserted. Conditional means
-    and the required convex comparisons enter as hypotheses.
+  - A separate build of the ordinary Chowla and GRH developments proves the frequency inputs to the new
+    results. No construction of the limiting array or proof of Proposition 2.1 is asserted. Conditional
+    means and the required convex comparisons enter as hypotheses.
   - The density input for common returns is a finite corner predicate. The analogous rectangle input
     and the extraction of progressions from the retained grid are separated from the probability estimates.
   - The projected count uses an elementary charge argument. The faster threshold construction also uses
@@ -67,7 +69,8 @@ fidelity:
   - The recurrence uses one cyclotomic factor per order and discards at most P-1 initial positions. The
     run estimate uses centred signs and orthogonality.
   - The two-site formulas require a rearrangement bound or its two families of calls. The analytic input
-    in Lemma 6.2, weak limit arguments, sharpness constructions and the arithmetic and ergodic steps
-    in the corollaries remain open.
+    in Lemma 6.2, weak limit arguments, sharpness constructions and the ergodic steps in Corollary 5.2
+    remain open.
   - The five-sixths conclusion is conditional on the two-site and cut estimates. The finite dyadic inequality
-    is unconditional. The one-sixth average matching statement remains open.
+    is unconditional. The new route via global frequencies gives zero bias and matched fraction tending
+    to one, even with strict contexts.

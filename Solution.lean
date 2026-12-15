@@ -10,6 +10,109 @@ noncomputable section
 namespace LocalPrediction
 @[expose] public section
 
+/-- Mean variation, simultaneous word and prediction estimates, and the
+full weak limit in one conclusion. -/
+theorem Results.local_laws {ι : Type} [Fintype ι] {A : ι → ℕ} {b : ι → ℤ} {a : ℕ → Word ι} {U V : ℕ → ℕ} {B : ℕ → ℕ → ℕ}  (hb : sparseSeams U V B) (hg : globalWords U V)
+    (ha : ∀ i, 0<A i) (hs : ∀ i j, (A i:ℤ)*b j=(A j:ℤ)*b i → i=j) (hr : reads a A b) :
+    Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) spread) atTop (𝓝 0) ∧
+    (∀ ε : ℝ, 0<ε → Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) (failure ε))
+      atTop (𝓝 0)) ∧
+    ∀ g : (Word ι → ℝ) → ℝ, ContinuousAt g flat → ∀ M : ℝ, (∀ p, |g p|≤M) →
+      Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) g) atTop (𝓝 (g flat)) :=
+  LocalPrediction.local_laws hb hg ha hs hr
+
+/-- A single and a double copy of the list suffice. The initial translate
+removes arbitrary exceptional values at nonpositive arguments. -/
+theorem Results.pairwise_rows {ι : Type} [Fintype ι] {A : ι → ℕ} {b : ι → ℤ} {a : ℕ → Word ι} {U V : ℕ → ℕ} {B : ℕ → ℕ → ℕ}  (hb : sparseSeams U V B) (hg : globalWords U V)
+    (ha : ∀ i, 0<A i) (hs : ∀ i j, (A i:ℤ)*b j=(A j:ℤ)*b i → i=j) (hr : reads a A b) :
+    balancedRows U V a :=
+  LocalPrediction.pairwise_rows hb hg ha hs hr
+
+/-- Convergence in mean total variation, with a factor two in the definition. -/
+theorem Results.spread_limit {ι : Type} [Fintype ι] {U V : ℕ → ℕ} {B : ℕ → ℕ → ℕ} {a : ℕ → Word ι}  (hb : sparseSeams U V B) (ha : balancedRows U V a) :
+    Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) spread) atTop (𝓝 0) :=
+  LocalPrediction.spread_limit hb ha
+
+/-- Weak convergence to the point mass. The test need only be continuous
+at the fair law. No subsequence or independence of the cuts is required. -/
+theorem Results.test_limit {ι : Type} [Fintype ι] {U V : ℕ → ℕ} {B : ℕ → ℕ → ℕ} {a : ℕ → Word ι}  (hb : sparseSeams U V B) (ha : balancedRows U V a)
+    (g : (Word ι → ℝ) → ℝ) (hg : ContinuousAt g flat) (M : ℝ) (hm : ∀ p, |g p| ≤ M) :
+    Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) g) atTop (𝓝 (g flat)) :=
+  LocalPrediction.test_limit hb ha g hg M hm
+
+/-- The mass of blocks failing any one of the simultaneous tests tends to zero. -/
+theorem Results.failure_limit {ι : Type} [Fintype ι] {U V : ℕ → ℕ} {B : ℕ → ℕ → ℕ} {a : ℕ → Word ι}  (hb : sparseSeams U V B) (ha : balancedRows U V a) {ε : ℝ} (he : 0<ε) :
+    Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) (failure ε)) atTop (𝓝 0) :=
+  LocalPrediction.failure_limit hb ha he
+
+/-- All nonempty product biases vanish and the mean of the worst strict
+matched fraction tends to one. The latter costs no relaxation of the context. -/
+theorem Results.matching_limits {ι : Type} [Fintype ι] {U V : ℕ → ℕ} {B : ℕ → ℕ → ℕ} {a : ℕ → Word ι}  [Nonempty ι] (hb : sparseSeams U V B) (ha : balancedRows U V a) :
+    Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) jointBias) atTop (𝓝 0) ∧
+    Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) worstMass) atTop (𝓝 1) :=
+  LocalPrediction.matching_limits hb ha
+
+/-- Even a table tailored to the label has error exactly one half under the fair law. -/
+theorem Results.flat_error {ι : Type} [Fintype ι]  (i : ι) (P : Word ι → Bool) (hp : blind i P) :
+    loss flat i P = 1/2 :=
+  LocalPrediction.flat_error i P hp
+
+/-- Cost of requiring all other coordinates to remain fixed. -/
+theorem Results.worst_cost {ι : Type} [Fintype ι]  [Nonempty ι] (p : Word ι → ℝ) :
+    |worstMass p-1| ≤ 2*spread p :=
+  LocalPrediction.worst_cost p
+
+/-- Any full product bias costs at most the distance in mass. -/
+theorem Results.bias_cost {ι : Type} [Fintype ι]  [Nonempty ι] (p : Word ι → ℝ) : jointBias p ≤ spread p :=
+  LocalPrediction.bias_cost p
+
+/-- A common fixed gap for every site. The matching at each site has exact
+density 2^(-k-1), with a prescribed orientation and no collisions. -/
+theorem Results.fixed_pairs {ι : Type} [Fintype ι] {A : ι → ℕ} {b : ι → ℤ} {a : ℕ → Word ι}
+    (hg : prefixWords) (ha : ∀ i, 0<A i)
+    (hs : ∀ i j, (A i:ℤ)*b j=(A j:ℤ)*b i → i=j) (hr : reads a A b) :
+    ∃ S D : ℕ, 0<D ∧ ∀ i : ι, Tendsto
+      (fun X : ℕ => ((links a i S D X).card:ℝ)/X) atTop (𝓝 (((2:ℝ)^Fintype.card ι)⁻¹/2)) :=
+  LocalPrediction.fixed_pairs hg ha hs hr
+
+/-- Endpoint validity, disjointness and the exact sign change. -/
+theorem Results.links_correct {ι : Type} (a : ℕ → Word ι) (i : ι) (S D X : ℕ) :
+    ∀ n ∈ links a i S D X, 1 ≤ n ∧ n+D ≤ X ∧ n+D ∉ links a i S D X ∧
+      a n i=false ∧ a (n+D) i=true ∧ ∀ j, j≠i → a (n+D) j=a n j :=
+  LocalPrediction.links_correct a i S D X
+
+/-- Asymptotic decorrelation of a fixed bank of arbitrary size suffices,
+even if a rule selects block labels after seeing every entry. -/
+theorem Results.local_vanish {U V : ℕ → ℕ} {B : ℕ → ℕ → ℕ} {f : ℕ → ℝ}  (hb : sparseSeams U V B) (hf : ∀ n, 0<n → |f n| ≤ 1)
+    (T : ℕ → ℕ)
+    (hc : ∀ i j : ℕ, i≠j → Tendsto (fun m => harm (U m) (V m)
+      (fun n => f (n+T i)*f (n+T j)) / volume (U m) (V m)) atTop (𝓝 0)) :
+    Tendsto (fun m => localSum (U m) (V m) (B m) f / volume (U m) (V m)) atTop (𝓝 0) :=
+  LocalPrediction.local_vanish hb hf T hc
+
+/-- A one-sided correlation bound suffices. There is no independence assumption
+on the choice of the labels or on the choice of the predicting rule. -/
+theorem Results.local_bank {u v M : ℕ} {f : ℕ → ℝ} {T : ℕ → ℕ}  (hu : 0<u) (hv : u≤v) (hM : 0<M) (hw : 0≤volume u v)
+    (hf : ∀ n, 0<n → |f n| ≤ 1) (b : ℕ → ℕ)
+    (hc : ∀ i∈range M, ∀ j∈range M, i≠j →
+      harm u v (fun n => f (n+T i)*f (n+T j)) ≤ volume u v/M)
+    {ε : ℝ} (he : 0<ε) (hm : 8 ≤ ε^2 * M)
+    (hb : ∀ i∈range M, T i*(2/(u:ℝ) + 2*seams u v b) ≤ ε/2 * volume u v) :
+    localSum u v b f ≤ ε*volume u v :=
+  LocalPrediction.local_bank hu hv hM hw hf b hc he hm hb
+
+/-- A single modulus separates all original roots and all translates.
+Its size is independent of the number of rows to be used. -/
+theorem Results.spacing {ι : Type} [Fintype ι] {A C : ι → ℕ}  (ha : ∀ i, 0<A i) (hs : ∀ i j, A i*C j=A j*C i → i=j) :
+    ∃ D : ℕ, 0<D ∧ ∀ i j t s, A i*(C j+A j*(D*s))=A j*(C i+A i*(D*t)) → i=j ∧ t=s :=
+  LocalPrediction.spacing ha hs
+
+/-- Add one to the observable before telescoping. The whole harmonic
+translation error is then charged to the first site. -/
+theorem Results.harm_translate {u v : ℕ} {f : ℕ → ℝ}  (hu : 0<u) (hv : u≤v) (hf : ∀ n, 0<n → |f n| ≤ 1) :
+    harm u v f ≤ harm u v (fun n => f (n+1)) + 2/u :=
+  LocalPrediction.harm_translate hu hv hf
+
 /-- Single conditional test shared by the rectangle and exact prediction arguments. -/
 theorem Results.conditional_test {Ω : Type} [m₀ : MeasurableSpace Ω] {μ : Measure Ω}  {J : Type} [Fintype J] (m : MeasurableSpace Ω)
     (F Z : Ω → ℝ) (D : J → Ω → ℝ) (d : Ω → ℝ)

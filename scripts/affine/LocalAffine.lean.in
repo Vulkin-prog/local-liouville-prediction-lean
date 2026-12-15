@@ -1,0 +1,433 @@
+import Application
+import LocalPrediction.FixedGap
+
+/-! # Arithmetic discharge under the exact sparse-cut condition -/
+open Finset Filter LocalPrediction
+open scoped Classical Topology
+noncomputable section
+namespace LocalAffine
+
+variable {U V : ℕ → ℕ} {B : ℕ → ℕ → ℕ}
+
+theorem harmonic (hb : sparseSeams U V B) (f : ℕ → ℝ) (p : ℝ)
+    (hf : Tendsto (WindowLaws.ordinary 0 1 f) atTop (𝓝 p)) :
+    Tendsto (fun m => harm (U m) (V m) f / volume (U m) (V m)) atTop (𝓝 p) := by
+  let g := fun n => f n-p
+  have hg : Tendsto (WindowLaws.avg g) atTop (𝓝 0) := by
+    have hh := hf.sub_const p
+    rw [sub_self] at hh
+    refine hh.congr' ?_
+    filter_upwards [eventually_gt_atTop 0] with N hn
+    have hj : WindowLaws.progression 0 1 N = Icc 1 N := by
+      ext n; simp [WindowLaws.progression,Int.ModEq]
+    rw [WindowLaws.ordinary,hj,WindowLaws.avg,WindowLaws.prefixSum]
+    simp only [g,sum_sub_distrib,sum_const,nsmul_eq_mul,Nat.card_Icc,Nat.add_sub_cancel]
+    field_simp
+  apply Metric.tendsto_nhds.mpr
+  intro ε he
+  obtain ⟨C,hc,h⟩ := WindowLaws.partial_cap hg (half_pos he)
+  filter_upwards [hb.1,hb.2.1.eventually_gt_atTop 0,
+    hb.2.1.eventually_gt_atTop (2*(C+ε/2)/(ε/2))] with m hm hv hh
+  have hw : Ico (U m) (V m) = Ioc (U m-1) (V m-1) := by
+    ext n; rw [mem_Ico,mem_Ioc];omega
+  have hx := WindowLaws.two_sided (half_pos he).le hc h
+    (by omega : U m-1 ≤ V m-1)
+  rw [← hw,show g=(fun n => f n-p) from rfl,WindowLaws.H_sub,WindowLaws.H_const] at hx
+  have hv' : WindowLaws.harmonicMass (Ico (U m) (V m))=volume (U m) (V m) := rfl
+  rw [hv',show WindowLaws.H f (Ico (U m) (V m))=harm (U m) (V m) f from rfl] at hx
+  rw [Real.dist_eq,div_sub' hv.ne',mul_comm _ p,abs_div,abs_of_pos hv,div_lt_iff₀ hv]
+  linarith [(div_lt_iff₀ (half_pos he)).mp hh]
+
+theorem frequencies : prefixWords := by
+  intro ι _ A C ha hs w
+  let s (i : ι) : ℤ := if w i then 1 else -1
+  have he : WindowLaws.Separate univ A C :=
+    ⟨fun i _ => ha i,fun i _ j _ h e => h (hs i j e)⟩
+  have hv (i) (_ : i∈univ) : s i=1 ∨ s i= -1 := by unfold s;split <;> simp
+  have h := (WindowLaws.all_words univ A C he s hv 0 1 one_pos).1
+  rw [card_univ] at h
+  refine h.congr' (Eventually.of_forall fun N => ?_)
+  have hj : WindowLaws.progression 0 1 N = Icc 1 N := by
+    ext n; simp [WindowLaws.progression,Int.ModEq]
+  rw [WindowLaws.ordinary,hj,Nat.card_Icc,Nat.add_sub_cancel]
+  congr 1
+  refine sum_congr rfl fun n hn => ?_
+  have hp := (mem_Icc.mp hn).1
+  have hi (i : ι) : ArithmeticFunction.liouville (A i*n+C i)=s i ↔ rows A C n i=w i := by
+    have hx := ha i
+    rcases WindowLaws.liouville_sign (by nlinarith : 0<A i*n+C i) with h'|h' <;>
+      cases e : w i <;> norm_num [rows,s,e,h']
+  simp only [WindowLaws.signWord,hit,mem_univ,forall_const,hi,funext_iff]
+
+theorem words (hb : sparseSeams U V B) : globalWords U V := by
+  intro ι _ A C ha hs w
+  let s (i : ι) : ℤ := if w i then 1 else -1
+  have he : WindowLaws.Separate univ A C :=
+    ⟨fun i _ => ha i,fun i _ j _ h e => h (hs i j e)⟩
+  have hv (i) (_ : i∈univ) : s i=1 ∨ s i= -1 := by unfold s;split <;> simp
+  have h := (WindowLaws.all_words univ A C he s hv 0 1 one_pos).1
+  rw [card_univ] at h
+  apply harmonic hb
+  refine h.congr' (Eventually.of_forall fun N => ?_)
+  unfold WindowLaws.ordinary
+  congr 1
+  refine sum_congr rfl fun n hn => ?_
+  have hp := (mem_Icc.mp (mem_filter.mp hn).1).1
+  have hi (i : ι) : ArithmeticFunction.liouville (A i*n+C i)=s i ↔ rows A C n i=w i := by
+    have hx := ha i
+    rcases WindowLaws.liouville_sign (by nlinarith : 0<A i*n+C i) with h'|h' <;>
+      cases e : w i <;> norm_num [rows,s,e,h']
+  simp only [WindowLaws.signWord,hit,mem_univ,forall_const,hi,funext_iff]
+
+/-- The exact sparse-seam local laws, including arbitrary signed offsets. -/
+theorem prediction {ι : Type} [Fintype ι] {A : ι → ℕ} {b : ι → ℤ} {a : ℕ → Word ι}
+    (hb : sparseSeams U V B) (ha : ∀ i, 0<A i)
+    (hs : ∀ i j, (A i:ℤ)*b j=(A j:ℤ)*b i → i=j) (hr : reads a A b) :
+    Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) spread) atTop (𝓝 0) ∧
+    (∀ ε : ℝ, 0<ε → Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) (failure ε))
+      atTop (𝓝 0)) ∧
+    ∀ g : (Word ι → ℝ) → ℝ, ContinuousAt g flat → ∀ M : ℝ, (∀ p, |g p|≤M) →
+      Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) g) atTop (𝓝 (g flat)) :=
+  local_laws hb (words hb) ha hs hr
+
+theorem matched {ι : Type} [Fintype ι] [Nonempty ι] {A : ι → ℕ} {b : ι → ℤ}
+    {a : ℕ → Word ι} (hb : sparseSeams U V B) (ha : ∀ i, 0<A i)
+    (hs : ∀ i j, (A i:ℤ)*b j=(A j:ℤ)*b i → i=j) (hr : reads a A b) :
+    Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) jointBias) atTop (𝓝 0) ∧
+    Tendsto (fun m => sampleBlocks a (U m) (V m) (B m) worstMass) atTop (𝓝 1) :=
+  matching_limits hb (pairwise_rows hb (words hb) ha hs hr)
+
+/-- The two ends differ exactly at i and lie in the prefix by links_correct. -/
+theorem common_gap {ι : Type} [Fintype ι] {A : ι → ℕ} {b : ι → ℤ} {a : ℕ → Word ι}
+    (ha : ∀ i, 0<A i) (hs : ∀ i j, (A i:ℤ)*b j=(A j:ℤ)*b i → i=j) (hr : reads a A b) :
+    ∃ S D : ℕ, 0<D ∧ ∀ i : ι, Tendsto
+      (fun X : ℕ => ((links a i S D X).card:ℝ)/X) atTop (𝓝 (((2:ℝ)^Fintype.card ι)⁻¹/2)) :=
+  fixed_pairs frequencies ha hs hr
+
+end LocalAffine
+end
+
+open Finset Filter Real LocalPrediction
+open scoped Classical Topology
+noncomputable section
+namespace LocalAffine
+/-- Indicator in the reals, including on empty test sets. -/
+def bit (q : Prop) : ℝ := if q then 1 else 0
+
+def prob (P : ℕ → Prop) (N : ℕ) := (∑ n∈Icc 1 N, bit (P n))/(N:ℝ)
+
+/-- Scan each path in increasing order. Never accept two adjacent edges. -/
+def accept (D : ℕ) (E : ℕ → Prop) (n : ℕ) : Prop :=
+  if D=0 ∨ n≤D then E n else E n ∧ ¬accept D E (n-D)
+termination_by n
+decreasing_by omega
+
+variable {D n : ℕ} {E : ℕ → Prop}
+
+theorem accept_step (hd : 0<D) (hn : 0<n) :
+    accept D E (n+D) ↔ E (n+D) ∧ ¬accept D E n := by
+  rw [accept,ite_eq_right (by omega),Nat.add_sub_cancel]
+
+theorem accepted (D : ℕ) (E : ℕ → Prop) (n : ℕ) : accept D E n → E n := by
+  rw [accept];split <;> tauto
+
+/-- Every matching injects into the greedy matching on the same finite
+path union, by moving each rejected start back exactly one gap. -/
+theorem optimum (hd : 0<D) (E : ℕ → Prop) (N : ℕ) (P : Finset ℕ)
+    (hp : ∀ n∈P, 1≤n ∧ n≤N ∧ E n ∧ n+D∉P) :
+    P.card ≤ ((Icc 1 N).filter (accept D E)).card := by
+  let m (n : ℕ) := if accept D E n then n else n-D
+  have hm (n : ℕ) (hn : n∈P) :
+      m n ∈ (Icc 1 N).filter (accept D E) ∧ (m n=n ∨ m n+D=n) := by
+    obtain ⟨hl,hu,he,_⟩ := hp n hn
+    by_cases h : accept D E n
+    · simp [m,h,hl,hu]
+    have hx : D<n ∧ accept D E (n-D) := by
+      rw [accept] at h
+      split at h
+      · exact False.elim (h he)
+      exact ⟨by omega,by tauto⟩
+    rw [show m n=n-D by simp [m,h]]
+    refine ⟨mem_filter.mpr ⟨mem_Icc.mpr ⟨by omega,by omega⟩,hx.2⟩,Or.inr (by omega)⟩
+  apply card_le_card_of_injOn m (fun n hn => (hm n hn).1)
+  intro n hn j hj e
+  obtain hn' := (hm n hn).2
+  obtain hj' := (hm j hj).2
+  have hne : n+D≠j := fun h => (hp n hn).2.2.2 (h.symm ▸ hj)
+  have hje : j+D≠n := fun h => (hp j hj).2.2.2 (h.symm ▸ hn)
+  omega
+
+/-- Consecutive valid edges on one path. -/
+def trail (D : ℕ) (E : ℕ → Prop) (k n : ℕ) := ∀ t<k, E (n+D*t)
+
+def first (D : ℕ) (E : ℕ → Prop) (k n : ℕ) :=
+  accept D E n ∧ trail D E k (n+D)
+
+theorem trail_step (D : ℕ) (E : ℕ → Prop) (k n : ℕ) :
+    trail D E (k+1) n ↔ E n ∧ trail D E k (n+D) := by
+  refine ⟨fun h => ⟨by simpa using h 0 (Nat.succ_pos _),fun t ht => ?_⟩,?_⟩
+  · rw [show n+D+D*t=n+D*(t+1) by ring]
+    exact h _ (by omega)
+  rintro ⟨he,ht⟩ (_|t) h
+  · simpa
+  rw [show n+D*(t+1)=n+D+D*t by ring]
+  exact ht _ (by omega)
+
+theorem trail_partition (hd : 0<D) (E : ℕ → Prop) (k : ℕ) (hn : 0<n) :
+    bit (first D E k (n+D)) + bit (first D E (k+1) n) =
+      bit (trail D E (k+1) (n+D)) := by
+  unfold first
+  rw [accept_step hd hn,trail_step]
+  unfold bit
+  split_ifs <;> norm_num <;> tauto
+end LocalAffine
+end
+
+open Finset Filter Real LocalPrediction
+open scoped Classical Topology
+noncomputable section
+namespace LocalAffine
+variable {D : ℕ} {E : ℕ → Prop} {p : ℝ}
+
+theorem shift_prob (P : ℕ → Prop) (D : ℕ) :
+    Tendsto (fun N => prob (fun n => P (n+D)) N - prob P N) atTop (𝓝 0) := by
+  induction D with
+  | zero => simp
+  | succ D ih =>
+    have h : Tendsto (fun N => prob (fun n => P (n+(D+1))) N -
+        prob (fun n => P (n+D)) N) atTop (𝓝 0) := by
+      have ht : Tendsto (fun N : ℕ => 1/(N:ℝ)) atTop (𝓝 0) :=
+        tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
+      apply Metric.tendsto_nhds.mpr
+      intro ε he
+      filter_upwards [ht.eventually (gt_mem_nhds he)] with N hN
+      have heq : Icc 1 N=Ico 1 (N+1) := by ext;rw [mem_Icc,mem_Ico];omega
+      rw [Real.dist_eq,sub_zero,prob,prob,← sub_div,← sum_sub_distrib,heq]
+      simp_rw [show ∀ n : ℕ, n+(D+1)=n+1+D from fun n => by omega]
+      rw [sum_Ico_sub (fun j => bit (P (j+D))) (by omega : 1≤N+1),abs_div,
+        abs_of_nonneg (Nat.cast_nonneg (α:=ℝ) N)]
+      refine lt_of_le_of_lt (div_le_div_of_nonneg_right ?_ (by positivity)) hN
+      unfold bit
+      split_ifs <;> norm_num
+    simpa only [sub_add_sub_cancel,add_zero] using h.add ih
+
+theorem neighbour_limit (hd : 0<D) (k : ℕ)
+    (h : Tendsto (prob (trail D E (k+1))) atTop (𝓝 (p^(k+1)))) :
+    Tendsto (fun N => prob (first D E k) N + prob (first D E (k+1)) N)
+      atTop (𝓝 (p^(k+1))) := by
+  have ht := ((shift_prob (trail D E (k+1)) D).add h).sub (shift_prob (first D E k) D)
+  rw [zero_add,sub_zero] at ht
+  refine ht.congr' (Eventually.of_forall fun N => ?_)
+  have hh : prob (fun n => first D E k (n+D)) N + prob (first D E (k+1)) N =
+      prob (fun n => trail D E (k+1) (n+D)) N := by
+    rw [prob,prob,prob,← add_div,← sum_add_distrib]
+    congr 1
+    exact sum_congr rfl fun n hn => trail_partition hd E k (mem_Icc.mp hn).1
+  linarith
+
+/-- An alternating truncation needs only the frequencies of runs of successes. -/
+theorem trial_error {z : ℕ → ℕ → ℝ} (hp : 0<p) (hz : ∀ k n, 0 ≤ z k n)
+    (ht : ∀ k, Tendsto (fun N => z k N + z (k+1) N) atTop (𝓝 (p^(k+1))))
+    (L k : ℕ) {ε : ℝ} (he : 0<ε) :
+    ∀ᶠ N in atTop, |z k N - p^(k+1)/(1+p)| ≤ p^(k+L+1)+ε := by
+  induction L generalizing k ε with
+  | zero =>
+    filter_upwards [(ht k).eventually (gt_mem_nhds (lt_add_of_pos_right (p^(k+1)) he))]
+      with N hN
+    rw [abs_le,add_zero]
+    have ha : p^(k+1)/(1+p) ≤ p^(k+1) := div_le_self (by positivity) (by linarith)
+    have hb : 0≤p^(k+1)/(1+p) := by positivity
+    constructor <;> linarith [hz k N,hz (k+1) N]
+  | succ L ih =>
+    filter_upwards [Metric.tendsto_nhds.mp (ht k) (ε/2) (half_pos he),
+      ih (k+1) (half_pos he)] with N hN h
+    rw [Real.dist_eq,abs_lt] at hN
+    rw [abs_le,show k+(L+1)+1=k+1+L+1 by omega]
+    rw [abs_le] at h
+    have hu : p^(k+1)/(1+p) + p^(k+1+1)/(1+p)=p^(k+1) := by
+      rw [pow_succ p (k+1)]
+      field_simp
+    constructor <;> linarith
+
+theorem greedy_limit (hd : 0<D) (hp : 0<p) (hu : p<1)
+    (h : ∀ k, Tendsto (prob (trail D E k)) atTop (𝓝 (p^k))) :
+    Tendsto (prob (accept D E)) atTop (𝓝 (p/(1+p))) := by
+  have hn (k N : ℕ) : 0 ≤ prob (first D E k) N := by
+    unfold prob
+    refine div_nonneg (sum_nonneg fun n _ => ?_) (by positivity)
+    unfold bit;split <;> norm_num
+  have ht := fun k => neighbour_limit hd k (h (k+1))
+  apply Metric.tendsto_nhds.mpr
+  intro ε he
+  obtain ⟨L,hL⟩ := ((tendsto_pow_atTop_nhds_zero_of_lt_one hp.le hu).comp
+    (tendsto_add_atTop_nat 1)).eventually (gt_mem_nhds (half_pos he)) |>.exists
+  have hL' : p^(L+1)<ε/2 := hL
+  filter_upwards [trial_error hp hn ht L 0 (half_pos he)] with N hN
+  have hz : first D E 0 = accept D E := by funext n;simp [first,trail]
+  rw [hz,zero_add,zero_add,pow_one] at hN
+  rw [Real.dist_eq]
+  linarith
+end LocalAffine
+end
+
+open Finset Filter Real LocalPrediction
+open scoped Classical Topology
+noncomputable section
+namespace LocalAffine
+variable {ι : Type} [Fintype ι] {A C : ι → ℕ} {a : ℕ → Word ι} {S D : ℕ}
+
+def eligible {ι : Type} (a : ℕ → Word ι) (D : ℕ) (i : ι) (n : ℕ) :=
+  a (n+D)=turn i (a n)
+
+def alternating {ι : Type} (k : ℕ) (i : ι) (w : Word ι) (p : ι × Fin (k+1)) :=
+  (turn i)^[p.2.val] w p.1
+
+omit [Fintype ι] in
+theorem run_iff (a : ℕ → Word ι) (D : ℕ) (i : ι) (n k : ℕ) (w : Word ι) :
+    (∀ t≤k, a (n+D*t) = (turn i)^[t] w) ↔
+      a n=w ∧ trail D (eligible a D i) k n := by
+  constructor
+  · intro h
+    refine ⟨by simpa using h 0 (Nat.zero_le _),fun t ht => ?_⟩
+    rw [eligible,show n+D*t+D=n+D*(t+1) by ring,h _ ht,h _ ht.le,
+      Function.iterate_succ_apply']
+  rintro ⟨h,h'⟩ t ht
+  induction t with
+  | zero => simpa
+  | succ t ih =>
+    have hx := h' t ht
+    rw [eligible,show n+D*t+D=n+D*(t+1) by ring,ih (by omega)] at hx
+    rw [Function.iterate_succ_apply']
+    exact hx
+
+theorem run_sum (hs : ∀ n, a (n+S)=rows A C n) (D : ℕ) (i : ι) (n k : ℕ) :
+    (∑ w : Word ι, hit (rows (fun p : ι × Fin (k+1) => A p.1)
+        (fun p => C p.1+A p.1*(D*p.2.val))) (alternating k i w) n) =
+      bit (trail D (eligible a D i) k (n+S)) := by
+  have he (w : Word ι) :
+      rows (fun p : ι × Fin (k+1) => A p.1)
+        (fun p => C p.1+A p.1*(D*p.2.val)) n = alternating k i w ↔
+      a (n+S)=w ∧ trail D (eligible a D i) k (n+S) := by
+    rw [← run_iff]
+    constructor
+    · intro h t ht
+      rw [show n+S+D*t=n+D*t+S by omega,hs,← shift_rows]
+      funext j
+      exact congrFun h (j,⟨t,ht.trans_lt (Nat.lt_succ_self _)⟩)
+    intro h
+    funext ⟨j,t⟩
+    have hx := h t.val (by omega)
+    rw [show n+S+D*t.val=n+D*t.val+S by omega,hs,← shift_rows] at hx
+    exact congrFun hx j
+  rw [sum_eq_single (a (n+S))]
+  · rw [hit,he,bit]
+    simp
+  · intro w _ h
+    rw [hit,he]
+    simp [Ne.symm h]
+  simp
+
+theorem run_limit (hg : prefixWords) (ha : ∀ i, 0<A i) (hs : ∀ n, a (n+S)=rows A C n)
+    (hd : ∀ i j t s, A i*(C j+A j*(D*s))=A j*(C i+A i*(D*t)) → i=j ∧ t=s)
+    (i : ι) (k : ℕ) : Tendsto (prob (trail D (eligible a D i) k)) atTop
+      (𝓝 ((((2:ℝ)^Fintype.card ι)⁻¹)^k)) := by
+  let A' (p : ι × Fin (k+1)) := A p.1
+  let C' (p : ι × Fin (k+1)) := C p.1 + A p.1*(D*p.2.val)
+  have ht (p q : ι × Fin (k+1)) (e : A' p*C' q=A' q*C' p) : p=q := by
+    have h := hd p.1 q.1 p.2.val q.2.val e
+    exact Prod.ext h.1 (Fin.ext h.2)
+  have hx := tendsto_finsetSum (univ : Finset (Word ι)) fun w _ =>
+    hg _ A' C' (fun p => ha _) ht (alternating k i w)
+  have he : (∑ w : Word ι, flat (alternating k i w)) = (((2:ℝ)^Fintype.card ι)⁻¹)^k := by
+    simp only [flat,sum_const,card_univ,Word,Fintype.card_fun,Fintype.card_bool,
+      Fintype.card_prod,Fintype.card_fin,nsmul_eq_mul,Nat.cast_pow,Nat.cast_ofNat,pow_mul]
+    rw [pow_succ,inv_pow];field_simp
+  rw [he] at hx
+  have h := hx.sub (shift_prob (trail D (eligible a D i) k) S)
+  rw [sub_zero] at h
+  refine h.congr' (Eventually.of_forall fun N => ?_)
+  rw [← sum_div,sum_comm,sub_eq_iff_eq_add,add_sub_cancel]
+  unfold prob
+  congr 1
+  exact sum_congr rfl fun n _ => run_sum hs D i n k
+
+theorem optimal_rate (hg : prefixWords) (ha : ∀ i, 0<A i) (hs : ∀ n, a (n+S)=rows A C n)
+    (hD : 0<D)
+    (hd : ∀ i j t s, A i*(C j+A j*(D*s))=A j*(C i+A i*(D*t)) → i=j ∧ t=s)
+    (i : ι) : Tendsto (prob (accept D (eligible a D i))) atTop
+      (𝓝 (1/((2:ℝ)^Fintype.card ι+1))) := by
+  have hf : 1 < (2:ℝ)^Fintype.card ι := one_lt_pow₀ (by norm_num)
+    (Fintype.card_pos_iff.mpr ⟨i⟩).ne'
+  have ht := greedy_limit hD (by positivity) (inv_lt_one_of_one_lt₀ hf)
+    (run_limit hg ha hs hd i)
+  rwa [show ((2:ℝ)^Fintype.card ι)⁻¹ / (1+((2:ℝ)^Fintype.card ι)⁻¹) =
+    1/((2:ℝ)^Fintype.card ι+1) by field_simp] at ht
+end LocalAffine
+end
+
+open Finset Filter Real LocalPrediction
+open scoped Classical Topology
+noncomputable section
+namespace LocalAffine
+def greedyPairs {ι : Type} (a : ℕ → Word ι) (D : ℕ) (i : ι) (X : ℕ) :=
+  (Icc 1 (X-D)).filter (accept D (eligible a D i))
+
+def admissibleStarts {ι : Type} (a : ℕ → Word ι) (D : ℕ) (i : ι) (X : ℕ)
+    (P : Finset ℕ) := ∀ n∈P, 1≤n ∧ n+D≤X ∧ a (n+D)=turn i (a n) ∧ n+D∉P
+
+theorem exact_matching {ι : Type} (a : ℕ → Word ι) (D : ℕ) (i : ι) (X : ℕ)
+    (hd : 0<D) :
+    admissibleStarts a D i X (greedyPairs a D i X) ∧
+    ∀ P, admissibleStarts a D i X P → P.card ≤ (greedyPairs a D i X).card := by
+  constructor
+  · intro n hn
+    obtain ⟨hn,h⟩ := mem_filter.mp hn
+    have hx := mem_Icc.mp hn
+    refine ⟨hx.1,by omega,accepted _ _ n h,fun hh => ?_⟩
+    exact ((accept_step hd hx.1).mp (mem_filter.mp hh).2).2 h
+  intro P hp
+  apply optimum hd
+  intro n hn
+  obtain ⟨hl,hu,h⟩ := hp n hn
+  exact ⟨hl,by omega,h⟩
+
+theorem count_prob (P : ℕ → Prop) (N : ℕ) :
+    prob P N = (((Icc 1 N).filter P).card:ℝ)/N := by
+  simp [prob,bit]
+
+theorem maximum_density {ι : Type} [Fintype ι] {A : ι → ℕ} {b : ι → ℤ} {a : ℕ → Word ι}
+    (hg : prefixWords) (ha : ∀ i, 0<A i)
+    (hs : ∀ i j, (A i:ℤ)*b j=(A j:ℤ)*b i → i=j) (hr : reads a A b) :
+    ∃ D : ℕ, 0<D ∧ ∀ i : ι, Tendsto
+      (fun X : ℕ => ((greedyPairs a D i X).card:ℝ)/X)
+      atTop (𝓝 (1/((2:ℝ)^Fintype.card ι+1))) := by
+  obtain ⟨S,C,hu,hx⟩ := positive_translate ha hs hr
+  obtain ⟨D,hd,hD⟩ := spacing ha hu
+  refine ⟨D,hd,fun i => ?_⟩
+  have he := adjust_prefix 0 D
+  simp only [zero_add] at he
+  have h := ((optimal_rate hg ha hx hd hD i).comp (tendsto_sub_atTop_nat D)).mul he
+  rw [mul_one] at h
+  refine h.congr' ?_
+  filter_upwards [eventually_gt_atTop D] with X hX
+  have hp : 0<(X-D:ℕ) := Nat.sub_pos_of_lt hX
+  rw [greedyPairs,Function.comp_apply,count_prob,← mul_div_assoc,div_mul_cancel₀ _ (by positivity)]
+end LocalAffine
+end
+
+open Finset Filter LocalPrediction
+open scoped Classical Topology
+noncomputable section
+namespace LocalAffine
+
+/-- The exact maximum density for the common gap. See exact_matching for
+optimality on every prefix, even when both orientations are allowed. -/
+theorem optimal_gap {ι : Type} [Fintype ι] {A : ι → ℕ} {b : ι → ℤ} {a : ℕ → Word ι}
+    (ha : ∀ i, 0<A i) (hs : ∀ i j, (A i:ℤ)*b j=(A j:ℤ)*b i → i=j) (hr : reads a A b) :
+    ∃ D : ℕ, 0<D ∧ ∀ i : ι, Tendsto
+      (fun X : ℕ => ((greedyPairs a D i X).card:ℝ)/X)
+      atTop (𝓝 (1/((2:ℝ)^Fintype.card ι+1))) :=
+  maximum_density frequencies ha hs hr
+
+end LocalAffine
+end

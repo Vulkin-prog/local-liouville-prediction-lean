@@ -1,0 +1,182 @@
+{
+  "lean": "v4.37.0-rc2",
+  "mathlib": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+  "proof": "https://github.com/Vulkin-prog/quartic-liouville-below-half-lean/tree/391057a40e2a72ee0b917a390eaf07275331efa1",
+  "ports": {
+    "chowla": {
+      "top": "OrdinarySources",
+      "source": "https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d",
+      "modules": 3287,
+      "modified_files": 128,
+      "changes": 193,
+      "manifest_sha256": "692e577ba3db963f3e0b33f6605e73da2a67ade816ad103af76e9ce78d121942"
+    },
+    "grh": {
+      "top": "New.Main",
+      "source": "https://github.com/Goldbach-Proofs/binary-goldbach-chowla/tree/ed8973cdab5372e520a9be0f301d96791eddc615",
+      "modules": 802,
+      "modified_files": 133,
+      "changes": 296,
+      "manifest_sha256": "7b6126175e964cc9cd966ff9009baecddb49ec28442af18ada70512543851c00"
+    }
+  },
+  "proof_sha256": {
+    "ZeroBridge": "680b301b7950d69f6fb65db6b1eb7566a2d03e9eb5ed7102c0d95fca67b06f5b",
+    "GRHBridge": "dea66cb27175121e7297bbc0cc0225bfdb9cb2a817d1257a2ca194f25ffa6934",
+    "Unconditional": "02d5327e2dd91c3bbe4b7f91209ca489248577f498bb95f9bf20034e4884f615",
+    "Application": "d6148a3bbd56f2c783db9391337432831d02d237ce48b4c65e7e0c9ddee0450a"
+  },
+  "project_sha256": {
+    "LocalPrediction/AffineBank.lean": "5136c978ef2f38a8aa736cd14896662fcf1e3a2cebfd8931f2eb632a595df17b",
+    "LocalPrediction/AllWords.lean": "d6b3cfb3941843f22620f747d6f04f45964484307941b711408d7f32a1e2bbd5",
+    "LocalPrediction/BasisData.lean": "a972464c0e02fd8abc360677f55f172da07eae8732a17b9b8aedb16bdab9b386",
+    "LocalPrediction/BlockLaws.lean": "6bbb094b88d3945d0fd0b3591c8d0d04ad0d15273721ccb1665d056f76db06a1",
+    "LocalPrediction/Collapse.lean": "dfeab2b12decf858dda19532f557e7a7385fcb78e7cf321c06da5077f599f9cd",
+    "LocalPrediction/Conditional.lean": "0eff6a97067f15a011e07d871782eace49263ab0db08bfe7b994853a5f490a3b",
+    "LocalPrediction/Consequences.lean": "6d95488a43f278368aaf591776d1d9f0d1c3b71b6a09037ff0f233ca14c55160",
+    "LocalPrediction/Corners.lean": "a590dee753119fc2ab988a3f46fc50f83e5ed11b978f6330efb315ef79baf70a",
+    "LocalPrediction/Cube.lean": "bf140f0c34f18f0c09d22c744ef5db332f6f17ce50de4e2eb8b4162aa0eaebcf",
+    "LocalPrediction/Descendants.lean": "a84adc4779c09c0e44f6278b58b5ada2b49c5da737a3e900909270eb97a2a894",
+    "LocalPrediction/Drift.lean": "23fe1a4aecefba6e54f41ac41943dd6211b9f01ed0d541d2d6e7bdaef682e230",
+    "LocalPrediction/FixedGap.lean": "09daf302690b2edae67f20358e97d7426a6023963a0049fe16e767b62b1e344f",
+    "LocalPrediction/Gap.lean": "ce0622f113e6c7426b67e427eb9c96d75b8fd2be75e98c94d6f9f182ee32b6a4",
+    "LocalPrediction/Growth.lean": "c6e0b68fd6c620968ad6face7393d5317ffe55977d43d4725861204205ec1f78",
+    "LocalPrediction/Harmonic.lean": "5c6a532fe41d538b171fc660c7d331e3ef46622c836e0bb364ad843b14dc1a1d",
+    "LocalPrediction/Isotropy.lean": "3ed8f498317c931e3512404bbf5a314fee99fbd40fcd1360fbd1288282b79455",
+    "LocalPrediction/LocalProduct.lean": "0923490a204cca52c131334d34c1c69d0fe03dbba198c625349a508dce5cdd26",
+    "LocalPrediction/Matched.lean": "62efe17984ea395315e546746d0a747c49e88bce144cc6b25d20c31c907872dd",
+    "LocalPrediction/Pair.lean": "6a6ce4d6308ace9458c10c917e6ce27b948ea3318e38420d26f628ef02985ac1",
+    "LocalPrediction/Rectangle.lean": "aa8af69e7e2cb7b596b2bc4b0d5d7574b28e3dc9d66160b1bb9dd8267d356fc6",
+    "LocalPrediction/Runs.lean": "ef6459a8a63ad60b82b4e44ed593814eba4e786e30be8a69939abc03a7e3e552",
+    "LocalPrediction/Seed.lean": "3cc33b0c0a75fb58f53e62c256759f77c3612b175c37c0d71aa72499217a121e",
+    "LocalPrediction/SeparatedRows.lean": "04b452216a15de4d5b8ec442eb9cd36da436165d29280a2158bce1f8ea51a162",
+    "LocalPrediction/Spectrum.lean": "bcdade156daf487afbb29c36edb639acc319d271637c153d2b7df2b8b30c1213",
+    "LocalPrediction/Thresholds.lean": "81c31ed4fdeeaf31dcf1ad00108ded43d8237081b34265b2ce0d339eda550ecc",
+    "LocalPrediction/Vanishing.lean": "941bb1c6ae91a1a1934ffd7bcb1d1df135b8d849f7c769e27cf129fd655df3fd"
+  },
+  "application_sha256": "4ef6e18aebb90e8cc7c6d78656c50f98f51a1bf29d79a6542cb3fc4016e5fbb7",
+  "axioms": {
+    "LocalAffine.harmonic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.frequencies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.words": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.prediction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.matched": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.common_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.accept_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.accepted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.optimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.trail_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.trail_partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.shift_prob": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.neighbour_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.trial_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.greedy_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.run_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.run_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.run_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.optimal_rate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.exact_matching": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.count_prob": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.maximum_density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LocalAffine.optimal_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "replay": [
+    "leanchecker",
+    "--verbose",
+    "LocalAffine"
+  ],
+  "scope": "Additional arithmetic application outside the Palomar comparison.",
+  "status": "accepted"
+}
